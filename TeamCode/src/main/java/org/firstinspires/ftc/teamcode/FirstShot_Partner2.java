@@ -21,7 +21,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 @Autonomous
-public class FirstShot_Solo2 extends OpMode
+public class FirstShot_Partner2 extends OpMode
 {
     private Follower follower;
     private Robot robot;
@@ -152,6 +152,10 @@ public class FirstShot_Solo2 extends OpMode
                 instant(() -> robot.ballsShoot()),
                 waitMs(3000),
                 instant(() -> robot.ballsStop()),
+                follow(follower, autoPositions.movefromcornertoscoreOPP),
+                instant(() -> robot.ballsShoot()),
+                waitMs(1000),
+                instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.moveFromCornerToFlower),
                 instant(() -> robot.ballsShoot()),
                 waitMs(2000),
@@ -181,6 +185,7 @@ public class FirstShot_Solo2 extends OpMode
                 follow(follower, autoPositions.moveToCornerFromScoringLaunch),
                 waitMs(1000),
                 follow(follower, autoPositions.moveFromCornerToScoring),
+                waitMs(5000),
                 checkhiveposition1
         );
 

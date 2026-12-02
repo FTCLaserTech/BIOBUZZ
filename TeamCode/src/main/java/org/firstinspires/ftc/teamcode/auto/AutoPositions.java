@@ -49,13 +49,14 @@ public class AutoPositions
     public final Path shootOPPFlower;
     public final Path goToCorner;
     public final Path moveFromCornerToFlower;
+    public final Path movefromcornertoscoreOPP;
 
 
 
     public AutoPositions(PoseFactory poseFactory)
     {
         path1Start = poseFactory.of(108, 137.5, 0);
-        path1StartOPP = poseFactory.of(109, 10,0);
+        path1StartOPP = poseFactory.of(109, 11,0);
         scoringShootingPosition = poseFactory.of(110, 134, 45);
         cornerPickupPos3 = poseFactory.of(131, 137, 0);
         point6 = poseFactory.of(108, 130, 270);
@@ -71,8 +72,8 @@ public class AutoPositions
         parkingPosition2 = poseFactory.of(127,50,90);
         parkingPosition3 = poseFactory.of(94,33,45);
         parkingPosition4 = poseFactory.of(129,23,0);
-        corner1 = poseFactory.of(120,5,0);
-        corner2 = poseFactory.of(131,5,0);
+        corner1 = poseFactory.of(120,8,0);
+        corner2 = poseFactory.of(131,8,0);
 
 
 
@@ -86,7 +87,6 @@ public class AutoPositions
         shootOnOppositeSide = Paths.line(point6, point7).linear(point6, point7); // Move to shooting zone on the other side
         goToOppositeFlower = Paths.path(
                 Paths.line(point7, flowerPickupOPP2).linear(point7, flowerPickupOPP2));// turn to flower to pick up
-                //Paths.line(point7, point9Shoot2).linear(point7, point9Shoot2)); // turn to flower to pick up
         shootFlower = Paths.line(flowerPickupPos2, scoringShootingPosition).linear(flowerPickupPos2, scoringShootingPosition); // turn back to shoot pollen from the flower
         shootOnOppositeSide2 = Paths.line(flowerPickupPos2, point10).linear(flowerPickupPos2, point10); // turn back to shoot pollen from the flower
         waitToShoot = Paths.path(
@@ -110,12 +110,16 @@ public class AutoPositions
         moveFromCornerToFlower = Paths.path(
                 Paths.line(corner2, flowerPickupPos2).linear(corner2, flowerPickupPos2));
 
+        movefromcornertoscoreOPP = Paths.path(
+                Paths.line(corner2, flowerPickupOPP2).linear(corner2, flowerPickupOPP2));
+
         park1 = Paths.path(
                 Paths.line(scoringShootingPosition, parkingPosition1).linear(scoringShootingPosition, parkingPosition1),
                 Paths.line(parkingPosition1, parkingPosition2).linear(parkingPosition1, parkingPosition2));
 
         park2 = Paths.path(
                 Paths.line(flowerPickupOPP2,parkingPosition4).linear(flowerPickupOPP2, parkingPosition4));
-        //Paths.line(parkingPosition3, parkingPosition4).linear(parkingPosition3, parkingPosition4));
+
     }
-}
+    }
+
