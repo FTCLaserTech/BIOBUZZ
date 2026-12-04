@@ -112,10 +112,13 @@ public class FirstShot_Solo extends OpMode
                 waitMs(1000),
                 instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.goToOppositeFlower),
+                instant(() -> robot.flowerDown()),
+                follow(follower, autoPositions.OPPFlower),
                 instant(() -> robot.ballsShoot()),
-                waitMs(1000),
+                waitMs(3000),
                 instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.park2)
+                follow(follower, autoPositions.park2),
+                instant(() -> robot.flowerUP())
                 );
 
                 EnumMap<CameraFunctions.HivePosition, Command> hiveCases2 = new EnumMap<>(Map.of(
@@ -139,19 +142,27 @@ public class FirstShot_Solo extends OpMode
 
         Command underHive = sequential(
                 follow(follower, autoPositions.reverseForUnderHive),
-                waitMs(1000),
                 follow(follower, autoPositions.shootOnOppositeSide),
+                instant(() -> robot.flowerDown()),
                 instant(() -> robot.ballsShoot()),
                 waitMs(1000),
+                //instant(() -> robot.ballsIntake()),
+                //follow(follower, autoPositions.goToOppositeFlower),
+                follow(follower, autoPositions.OPPFlower),
+                waitMs(2000),
+                //instant(() -> robot.ballsShoot()),
+                //waitMs(3000),
                 instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.goToOppositeFlower),
-                instant(() -> robot.ballsShoot()),
+                follow(follower, autoPositions.backupFromOPPFlower),
+                instant(() -> robot.flowerUP()),
+                follow(follower, autoPositions.moveToFlowerFromOPP),
+                instant(() -> robot.flowerDown()),
+                follow(follower, autoPositions.flower),
+                instant(() -> robot.ballsIntake()),
                 waitMs(3000),
                 instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.moveToFlowerFromOPP),
-                instant(() -> robot.ballsShoot()),
-                waitMs(1000),
-                instant(() -> robot.ballsStop()),
+                follow(follower, autoPositions.backupFromFlower),
+                instant(() -> robot.flowerUP()),
                 follow(follower, autoPositions.shootFlower),
                 instant(() -> robot.ballsShoot()),
                 waitMs(1000),
@@ -173,9 +184,10 @@ public class FirstShot_Solo extends OpMode
                 instant(() -> robot.ballsShoot()),
                 //extras.IntakeForward,
                 waitMs(2000),
-                instant(() -> robot.ballsStop()),
+                instant(() -> robot.ballsIntake()),
                 follow(follower, autoPositions.moveToCornerFromScoringLaunch),
                 waitMs(1000),
+                instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.moveFromCornerToScoring),
                 checkhiveposition1
         );

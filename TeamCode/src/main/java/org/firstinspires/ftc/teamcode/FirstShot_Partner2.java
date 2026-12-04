@@ -112,9 +112,12 @@ public class FirstShot_Partner2 extends OpMode
                 waitMs(1000),
                 instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.goToOppositeFlower),
+                instant(() -> robot.flowerDown()),
+                follow(follower, autoPositions.OPPFlower),
                 instant(() -> robot.ballsShoot()),
-                waitMs(1000),
+                waitMs(3000),
                 instant(() -> robot.ballsStop()),
+                instant(() -> robot.flowerUP()),
                 follow(follower, autoPositions.park2)
                 );
 
@@ -145,9 +148,12 @@ public class FirstShot_Partner2 extends OpMode
                 waitMs(1000),
                 instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.goToOppositeFlower),
+                instant(() -> robot.flowerDown()),
+                follow(follower, autoPositions.OPPFlower),
                 instant(() -> robot.ballsShoot()),
                 waitMs(3000),
                 instant(() -> robot.ballsStop()),
+                instant(() -> robot.flowerUP()),
                 follow(follower, autoPositions.goToCorner),
                 instant(() -> robot.ballsShoot()),
                 waitMs(3000),

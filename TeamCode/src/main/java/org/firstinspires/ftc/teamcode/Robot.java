@@ -4,6 +4,7 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.robot.Ballstop;
+import org.firstinspires.ftc.teamcode.robot.FlowerFlipper;
 import org.firstinspires.ftc.teamcode.robot.Intake;
 import org.firstinspires.ftc.teamcode.robot.Launcher;
 import org.firstinspires.ftc.teamcode.robot.Turret;
@@ -25,6 +26,7 @@ public class Robot
     private static Launcher launcher;
     private static Intake intake;
     private static Ballstop ballStop;
+    private static FlowerFlipper flowerFlipper;
     private static Turret turret;
 
     //public SimpleFeedforward launcherController = new SimpleFeedforward(0.00042, 0.0, 0.0);
@@ -36,6 +38,7 @@ public class Robot
         launcher = new Launcher(hardwareMap);
         intake = new Intake(hardwareMap);
         ballStop = new Ballstop(hardwareMap);
+        flowerFlipper = new FlowerFlipper(hardwareMap);
         //turret = new Turret(hardwareMap);
 
     }
@@ -50,6 +53,20 @@ public class Robot
         ballStop.setBallStop(Ballstop.BallStopStates.STOPBALLS);
         intake.setIntake(Intake.IntakeStates.REVERSE);
     }
+
+    public void flowerUP()
+    {
+        flowerFlipper.setFlowerFlipper(FlowerFlipper.FlowerFlipperStates.UP);
+        intake.setIntake(Intake.IntakeStates.FORWARD);
+    }
+
+    public void flowerDown()
+    {
+        flowerFlipper.setFlowerFlipper(FlowerFlipper.FlowerFlipperStates.DOWN);
+        intake.setIntake(Intake.IntakeStates.REVERSE);
+    }
+
+
     public void ballsShoot()
     {
         intake.setIntake(Intake.IntakeStates.FORWARD_SLOW);

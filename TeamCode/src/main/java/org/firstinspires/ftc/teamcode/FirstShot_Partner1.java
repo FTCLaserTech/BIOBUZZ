@@ -119,11 +119,16 @@ public class FirstShot_Partner1 extends OpMode
                 waitMs(1000),
                 instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.moveToFlower),
+                instant(() -> robot.flowerUP()),
+                follow(follower, autoPositions.flower),
                 instant(() -> robot.ballsShoot()),
-                //extras.IntakeForward,
                 waitMs(1000),
                 instant(() -> robot.ballsStop()),
+                instant(() -> robot.flowerUP()),
                 follow(follower, autoPositions.shootFlower),
+                instant(() -> robot.ballsShoot()),
+                waitMs(1000),
+                instant(() -> robot.ballsStop()),
                 checkhiveposition2
                 );
 

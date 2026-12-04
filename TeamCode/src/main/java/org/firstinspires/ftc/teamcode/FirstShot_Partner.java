@@ -107,9 +107,12 @@ public class FirstShot_Partner extends OpMode
                 instant(() -> robot.ballsStop()),
                 waitMs(2000),
                 follow(follower, autoPositions.goToOppositeFlower),
-                waitMs(2000),
-                follow(follower, autoPositions.shootFlower),
+                instant(() -> robot.flowerDown()),
+                follow(follower, autoPositions.OPPFlower),
+                instant(() -> robot.ballsShoot()),
+                waitMs(1000),
                 instant(() -> robot.ballsStop()),
+                instant(() -> robot.flowerUP()),
                 follow(follower, autoPositions.park2)
 
         );
@@ -123,17 +126,18 @@ public class FirstShot_Partner extends OpMode
 
 
         Command scoringShoot2 = sequential(
-                instant(() -> command = "moveToFlower"),
                 follow(follower, autoPositions.moveToFlower),
-                instant(() -> command = "shootballs"),
+                instant(() -> robot.flowerDown()),
+                follow(follower, autoPositions.flower),
                 instant(() -> robot.ballsShoot()),
                 waitMs(2000),
                 instant(() -> robot.ballsStop()),
-                //waitMs(1000),
-                instant(() -> command = "checkhiveposition2"),
-                checkhiveposition2,
-                instant(() -> command = "AfterCheckHivePosition2")
-                //waitMs(1000)
+                instant(() -> robot.flowerUP()),
+                follow(follower, autoPositions.shootFlower),
+                instant(() -> robot.ballsShoot()),
+                waitMs(2000),
+                instant(() -> robot.ballsStop()),
+                checkhiveposition2
         );
 
         Command scoringShootOpposite = sequential(
