@@ -37,6 +37,7 @@ public class BasicTeleOp extends OpMode
     int IMUReset = 0;
     double stickForward;
     double stickSideways;
+    double stickRotate;
     double stickForwardRotated;
     double stickSidewaysRotated;
     double imuHeading = 0.0;
@@ -149,12 +150,15 @@ public class BasicTeleOp extends OpMode
         /*
         Drive
         */
-        if(false) // false = robot centric; true = field centric
+        stickForward = gamepad1.left_stick_y * speedMultiplier;
+        stickSideways = gamepad1.left_stick_x * speedMultiplier;
+        stickRotate = gamepad1.right_stick_x;
+        if(true) // false = robot centric; true = field centric
         { // field centric
             DrivePowers powers = ManualDrive.fieldCentric(
-                    -gamepad1.left_stick_y,
-                    -gamepad1.left_stick_x,
-                    -(gamepad1.right_stick_x*Math.abs(gamepad1.right_stick_x)),
+                    -stickForward,
+                    -stickSideways,
+                    -(stickRotate*Math.abs(stickRotate)),
                     follower.pose().heading()
             );
             follower.manual(powers);
@@ -162,7 +166,7 @@ public class BasicTeleOp extends OpMode
         }
         else
         { // robot centric
-            follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -(gamepad1.right_stick_x*Math.abs(gamepad1.right_stick_x)));
+            follower.manual(-stickForward, -stickSideways, -(stickRotate*Math.abs(stickRotate)));
             follower.update();
         }
 
@@ -240,21 +244,25 @@ public class BasicTeleOp extends OpMode
         /*
         Intake and Ballstop
         */
-        if (gamepad1.right_bumper)
-        {
-            robot.ballsIntake();
-        }
-        else if (gamepad1.right_trigger > 0)
+        if (gamepad1.right_trigger > 0)
         {
             robot.ballsShoot();
+            speedMultiplier = 0.5;
         }
         else if (gamepad1.left_trigger > 0)
         {
+            robot.ballsIntake();
+            speedMultiplier = 1.0;
+        }
+        else if (gamepad1.left_bumper)
+        {
             robot.ballsOuttake();
+            speedMultiplier = 1.0;
         }
         else
         {
             robot.ballsStop();
+            speedMultiplier = 1.0;
         }
 
         if(gamepad2.aWasPressed())
@@ -267,11 +275,11 @@ public class BasicTeleOp extends OpMode
         }
         if(gamepad2.xWasPressed())
         {
-            follower.setPose(new Pose(0.0,0.0,180.0));
+            follower.setPose(new Pose(0.0,0.0,Math.toRadians(180.0)));
         }
         if(gamepad2.yWasPressed())
         {
-            follower.setPose(new Pose(0.0,144.0, 180.0));
+            follower.setPose(new Pose(0.0,144.0, Math.toRadians(180.0)));
         }
 
         //telemetry.addData("Launcher On: ", launcherOn);
