@@ -164,11 +164,12 @@ public class SecondShot_Partner extends OpMode
                 waitMs(2000),
                 instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.moveToFlower),
-                follow(follower,autoPositions.flower),
                 instant(() -> robot.flowerDown()),
-                instant(() -> robot.ballsShoot()),
+                follow(follower,autoPositions.flower),
+                instant(() -> robot.ballsIntake()),
                 waitMs(1000),
                 instant(() -> robot.ballsStop()),
+                follow(follower,autoPositions.backupFromFlower),
                 instant(() -> robot.flowerUP()),
                 follow(follower, autoPositions.shootFlower),
                 instant(() -> robot.ballsShoot()),
@@ -181,6 +182,7 @@ public class SecondShot_Partner extends OpMode
                 instant(() -> robot.ballsShoot()),
                 waitMs(2000),
                 instant(() -> robot.ballsStop()),
+                follow(follower, autoPositions.backupFromOPPFlower),
                 instant(() -> robot.flowerUP()),
                 follow(follower, autoPositions.goToCorner),
                 instant(() -> robot.ballsShoot()),
@@ -204,11 +206,14 @@ public class SecondShot_Partner extends OpMode
 
         Command firstSequence = sequential(
                 follow(follower, autoPositions.waitToShoot),
+                instant(() -> robot.flowerDown()),
                 race(
                     AutoCommands.checkHivePosition(cameraFunctions,robot.teamColor, CameraFunctions.HivePosition.AUDIENCE),
                     waitMs(5000)),
                 follow(follower, autoPositions.OPPFlower),
-                instant(() -> robot.flowerDown()),
+                instant(() -> robot.ballsIntake()),
+                waitMs(2000),
+                instant(() -> robot.ballsStop()),
                 checkhiveposition1
         );
 

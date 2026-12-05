@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.robot.Ballstop;
 import org.firstinspires.ftc.teamcode.robot.FlowerFlipper;
@@ -28,6 +30,13 @@ public class Robot
     private static Ballstop ballStop;
     private static FlowerFlipper flowerFlipper;
     private static Turret turret;
+    public DigitalChannel beamBreak1a;
+    public DigitalChannel beamBreak1b;
+    public DigitalChannel beamBreak2a;
+    public DigitalChannel beamBreak2b;
+    public DigitalChannel beamBreak3a;
+    public DigitalChannel beamBreak3b;
+    public Lights lights = null;
 
     //public SimpleFeedforward launcherController = new SimpleFeedforward(0.00042, 0.0, 0.0);
 
@@ -138,5 +147,37 @@ public class Robot
 
     boolean runLauncherBoolean = false;
 
+    public class Lights
+    {
+        private Servo light1;
+        private Servo light2;
+        private boolean flashing = false;
+        private final long flashPeriod = 250;
+
+        public static final double Light_Green = 0.500;
+        public static final double Light_Red = 0.280;
+        public static final double Light_Blue = 0.611;
+        public static final double Light_Purple = 0.666;
+        public static final double Light_Yellow = 0.388;
+        public static final double Light_Off = 0.000;
+        public double lastLightColor = Light_Off;
+
+
+        public Lights(HardwareMap hm)
+        {
+            this.light1 = hm.get(Servo.class, "light1");
+            this.light2 = hm.get(Servo.class, "light2");
+            setLightColor(lastLightColor);
+        }
+        public void setLightColor(double lightColor)
+        {
+            if(lightColor != lastLightColor)
+            {
+                light1.setPosition(lightColor);
+                light2.setPosition(lightColor);
+                lastLightColor = lightColor;
+            }
+        }
+    }
 }
 

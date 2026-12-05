@@ -121,9 +121,10 @@ public class FirstShot_Partner1 extends OpMode
                 follow(follower, autoPositions.moveToFlower),
                 instant(() -> robot.flowerUP()),
                 follow(follower, autoPositions.flower),
-                instant(() -> robot.ballsShoot()),
+                instant(() -> robot.ballsIntake()),
                 waitMs(1000),
                 instant(() -> robot.ballsStop()),
+                follow(follower, autoPositions.backupFromFlower),
                 instant(() -> robot.flowerUP()),
                 follow(follower, autoPositions.shootFlower),
                 instant(() -> robot.ballsShoot()),
@@ -135,7 +136,6 @@ public class FirstShot_Partner1 extends OpMode
         Command parkSequence = sequential(
                 waitMs(5000),
                 checkhiveposition2
-
                 );
 
         EnumMap<CameraFunctions.HivePosition, Command> hiveCases1 = new EnumMap<>(Map.of(
@@ -147,9 +147,7 @@ public class FirstShot_Partner1 extends OpMode
 
 
         Command firstSequence = sequential(
-                //follow(follower, autoPositions.moveToScoringLaunchPosition),
                 instant(() -> robot.ballsShoot()),
-                //extras.IntakeForward,
                 waitMs(2000),
                 instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.moveToCornerFromScoringLaunch),
