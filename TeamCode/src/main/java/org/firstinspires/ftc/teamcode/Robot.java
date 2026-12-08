@@ -48,8 +48,18 @@ public class Robot
         intake = new Intake(hardwareMap);
         ballStop = new Ballstop(hardwareMap);
         flowerFlipper = new FlowerFlipper(hardwareMap);
-        //turret = new Turret(hardwareMap);
+        turret = new Turret(hardwareMap);
 
+    }
+
+    public void setTurretTargetPositionDegrees(double turretTargetPositionDegrees)
+    {
+        turret.setTurretTargetPositionDegrees(turretTargetPositionDegrees);
+    }
+
+    public void updateTurret ()
+    {
+        turret.updateTurret();
     }
 
     public void ballsIntake()
@@ -63,6 +73,17 @@ public class Robot
         intake.setIntake(Intake.IntakeStates.REVERSE);
     }
 
+    public void ballsShoot()
+    {
+        intake.setIntake(Intake.IntakeStates.FORWARD_SLOW);
+        ballStop.setBallStop(Ballstop.BallStopStates.RELEASEBALLS);
+    }
+    public void ballsStop()
+    {
+        ballStop.setBallStop(Ballstop.BallStopStates.STOPBALLS);
+        intake.setIntake(Intake.IntakeStates.OFF);
+    }
+
     public void flowerUP()
     {
         flowerFlipper.setFlowerFlipper(FlowerFlipper.FlowerFlipperStates.UP);
@@ -73,18 +94,6 @@ public class Robot
     {
         flowerFlipper.setFlowerFlipper(FlowerFlipper.FlowerFlipperStates.DOWN);
         intake.setIntake(Intake.IntakeStates.REVERSE);
-    }
-
-
-    public void ballsShoot()
-    {
-        intake.setIntake(Intake.IntakeStates.FORWARD_SLOW);
-        ballStop.setBallStop(Ballstop.BallStopStates.RELEASEBALLS);
-    }
-    public void ballsStop()
-    {
-        ballStop.setBallStop(Ballstop.BallStopStates.STOPBALLS);
-        intake.setIntake(Intake.IntakeStates.OFF);
     }
 
     public double getLauncherTargetRPM()

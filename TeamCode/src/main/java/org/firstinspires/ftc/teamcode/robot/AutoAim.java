@@ -17,8 +17,8 @@ public class AutoAim
 
     private final double hiveXOffset = 12.758;
     private final double hiveYOffset = 20.007;
-    public final Pose redAudience = new Pose(72-hiveXOffset,72-hiveYOffset);
-    public final Pose redScoring = new Pose(72-hiveXOffset,72+hiveYOffset);
+    public final Pose redAudience = new Pose(72+hiveXOffset,72+hiveYOffset);
+    public final Pose redScoring = new Pose(72+hiveXOffset,72-hiveYOffset);
     public final Pose blueAudience = new Pose(72+hiveXOffset,72-hiveYOffset);
     public final Pose blueScoring = new Pose(72+hiveXOffset,72+hiveYOffset);
     private static double MIN_LAUNCHER_SPEED = 2400.0;
@@ -61,7 +61,7 @@ public class AutoAim
 
         if (teamColor == Robot.TeamColor.RED)
         {
-            if (robotPositionY < 72)
+            if (robotPositionY > 72)
             {
                 hiveXPosition = redAudience.x();
                 hiveYPosition = redAudience.y();

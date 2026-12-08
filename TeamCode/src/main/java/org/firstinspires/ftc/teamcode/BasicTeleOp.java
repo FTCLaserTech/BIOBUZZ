@@ -45,6 +45,8 @@ public class BasicTeleOp extends OpMode
     double speedMultiplier = 1.0;
     double rotationMultiplier = 1.0;
 
+    double turretAngle = 0.0;
+
     //double launcherVelocity = 0.0;
     double storedlauncherVelocity = 800.0;
 
@@ -230,16 +232,27 @@ public class BasicTeleOp extends OpMode
         /*
         Turret
         */
-        double turretAngle = 0.0;
         if(autoManual == AutoManual.MANUAL)
         {
             // use gp2 joystick to set turret position?
-            ;
+            turretAngle = turretAngle + gamepad2.left_stick_y * 3;
+            if (turretAngle > 180.0)
+            {
+                turretAngle = 180.0;
+            }
+            else if (turretAngle < -180.0)
+            {
+                turretAngle = -180.0;
+            }
+            telemetry.addData("turret Angle",turretAngle);
+            robot.setTurretTargetPositionDegrees(turretAngle);
         }
         else // auto turret
         {
-            turretAngle = autoAim.calcTurretPosition(follower, robot.teamColor, robot.getBallVelocity());
+            turretAngle = Math.toDegrees(autoAim.calcTurretPosition(follower, robot.teamColor, robot.getBallVelocity()));
+            robot.setTurretTargetPositionDegrees(turretAngle);
         }
+        robot.updateTurret();
 
         /*
         Intake and Ballstop
