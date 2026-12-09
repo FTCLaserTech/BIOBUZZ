@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.TouchSensor;
 
+import org.firstinspires.ftc.teamcode.helpers.Storage;
+
 import java.util.List;
 
 public class Turret
@@ -22,6 +24,7 @@ public class Turret
     private double turretRatio = 2.75;
     private double servoRatio = 3.2;
     private double turretServoRatio = servoRatio/turretRatio;
+    private double turretPositionOffset = 0.0;
     //private double motorGear = 20.0;
     //private double turretGear = 176.0;
 
@@ -69,14 +72,16 @@ public class Turret
     public double servoPositionToTurretPosition(double servoPosition)
     {
         double servoRotation = servoPosition * 360.0 - 180.0;
-        double turretPosition = servoRotation * turretServoRatio;
+        double turretPosition = servoRotation * turretServoRatio - turretPositionOffset;
         return (turretPosition);
     }
 
     public double turretPositionToServoPosition(double turretPosition)
     {
-        double servoRotation = turretPosition /turretServoRatio;
+        double servoRotation = (turretPosition + turretPositionOffset) / turretServoRatio;
         double servoPosition = (servoRotation + 180.0) / 360.0;
+        Storage.opMode.telemetry.addData("turretPosition: ", turretPosition);
+        Storage.opMode.telemetry.addData("servoPosition: ", servoPosition);
         return (servoPosition);
     }
 

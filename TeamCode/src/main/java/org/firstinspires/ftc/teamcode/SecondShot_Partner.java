@@ -18,6 +18,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.auto.AutoCommands;
 import org.firstinspires.ftc.teamcode.auto.AutoPositions;
+import org.firstinspires.ftc.teamcode.helpers.Storage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.EnumMap;
@@ -40,11 +41,12 @@ public class SecondShot_Partner extends OpMode
     @Override
     public void init()
     {
+        Storage.opMode = this;
         Scheduler.reset();
 
         follower = Constants.create(hardwareMap);
         robot = new Robot(hardwareMap);
-        cameraFunctions = new CameraFunctions(hardwareMap, this);
+        cameraFunctions = new CameraFunctions(hardwareMap);
         cameraFunctions.stopStreaming();
         autoPositions = new AutoPositions(poseFactory);
     }

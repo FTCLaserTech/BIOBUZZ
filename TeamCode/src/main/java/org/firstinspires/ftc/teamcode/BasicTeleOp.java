@@ -6,6 +6,7 @@ import static java.lang.Math.sqrt;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 
+import org.firstinspires.ftc.teamcode.helpers.Storage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot.AutoAim;
 
@@ -57,12 +58,13 @@ public class BasicTeleOp extends OpMode
     @Override
     public void init()
     {
+        Storage.opMode = this;
         //telemetry.addData("Status", "Initializing");
 
         follower = Constants.create(hardwareMap);
         robot = new Robot(hardwareMap);
-        cameraFunctions = new CameraFunctions(hardwareMap, this);
-        autoAim = new AutoAim(this);
+        cameraFunctions = new CameraFunctions(hardwareMap);
+        autoAim = new AutoAim();
 
 
         /*
@@ -120,8 +122,8 @@ public class BasicTeleOp extends OpMode
             }
         }
 
-        telemetry.addData("GP2 X to switch Auto/Manual: ", autoManual);
-        if(gamepad2.xWasPressed())
+        telemetry.addData("GP2 left bumper to switch Auto/Manual: ", autoManual);
+        if(gamepad2.leftBumperWasPressed())
         {
             if(autoManual == AutoManual.AUTO)
                 autoManual = AutoManual.MANUAL;
@@ -149,6 +151,8 @@ public class BasicTeleOp extends OpMode
     @Override
     public void loop()
     {
+        telemetry.addData("Team Color: ", robot.teamColor);
+
         /*
         Drive
         */
@@ -171,9 +175,11 @@ public class BasicTeleOp extends OpMode
             follower.manual(-stickForward, -stickSideways, -(stickRotate*Math.abs(stickRotate)));
             follower.update();
         }
+        Pose pose = follower.pose();
+        telemetry.addLine(String.format("robot Position: %6.3f, %6.3f, %6.3f", pose.x(), pose.y(),Math.toDegrees(pose.heading())));
 
-        telemetry.addData("GP2 X to switch Auto/Manual: ", autoManual);
-        if(gamepad2.xWasPressed())
+        telemetry.addData("GP2 left bumper to switch Auto/Manual: ", autoManual);
+        if(gamepad2.leftBumperWasPressed())
         {
             if(autoManual == AutoManual.AUTO)
                 autoManual = AutoManual.MANUAL;
@@ -278,13 +284,24 @@ public class BasicTeleOp extends OpMode
             speedMultiplier = 1.0;
         }
 
+        if(gamepad2.rightBumperWasPressed())
+        {
+            if(robot.teamColor == Robot.TeamColor.RED)
+            {
+                follower.setPose(new Pose(72.0, 72.0, Math.toRadians(0.0)));
+            }
+            else
+            {
+                follower.setPose(new Pose(72.0, 72.0, Math.toRadians(180.0)));
+            }
+        }
         if(gamepad2.aWasPressed())
         {
-            follower.setPose(new Pose(144.0,0.0,0.0));
+            follower.setPose(new Pose(144.0,0.0,Math.toRadians(0.0)));
         }
         if(gamepad2.bWasPressed())
         {
-            follower.setPose(new Pose(144.0,144.0,0.0));
+            follower.setPose(new Pose(144.0,144.0,Math.toRadians(0.0)));
         }
         if(gamepad2.xWasPressed())
         {

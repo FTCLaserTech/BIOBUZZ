@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
+import org.firstinspires.ftc.teamcode.helpers.Storage;
+
 //import dev.nextftc.control.geometry.PoseVelocity2d;
 //import dev.nextftc.control.geometry.Vector2d;
 
@@ -26,7 +28,8 @@ public class AprilTagTester extends OpMode
     @Override
     public void init()
     {
-        cameraFunctions = new CameraFunctions(hardwareMap, this);
+        Storage.opMode = this;
+        cameraFunctions = new CameraFunctions(hardwareMap);
 
         exposure = cameraFunctions.getExposure();
         gain = cameraFunctions.getGain();

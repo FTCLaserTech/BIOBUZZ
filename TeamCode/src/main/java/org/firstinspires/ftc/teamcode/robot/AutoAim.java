@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.robot;
 
+import org.firstinspires.ftc.teamcode.helpers.Storage;
 import static java.lang.Math.atan2;
 import static java.lang.Math.sqrt;
 
@@ -8,10 +9,10 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.helpers.Storage;
 
 public class AutoAim
 {
-    private OpMode opMode;
     private final double LAUNCHER_LOW_RPM = 2400;
     private final double LAUNCHER_HIGH_RPM = 2600;
 
@@ -23,9 +24,9 @@ public class AutoAim
     public final Pose blueScoring = new Pose(72+hiveXOffset,72+hiveYOffset);
     private static double MIN_LAUNCHER_SPEED = 2400.0;
     private static double MAX_LAUNCHER_SPEED = 2600.0;
-    public AutoAim(OpMode opMode)
+    public AutoAim()
     {
-        this.opMode = opMode;
+        ;
     }
 
     private double DISTANCE_THRESHOLD = 30.0;
@@ -109,14 +110,15 @@ public class AutoAim
         }
         //robot.setTurretPosition(turretAngle);
 
-        opMode.telemetry.addData("hiveDistanceActual: ", hiveDistanceActual);
-        opMode.telemetry.addData("hiveHeadingActual: ", hiveHeadingActual);
-        opMode.telemetry.addData("coordinateTheta: ", coordinateTheta);
-        opMode.telemetry.addData("robotNormalVelocity: ", robotNormalVelocity);
-        opMode.telemetry.addData("robotTangentVelocity: ", robotTangentVelocity);
-        opMode.telemetry.addData("turretVelCompOffset: ", turretVelCompOffset);
-        opMode.telemetry.addData("hiveDistanceActual: ", hiveDistanceActual);
-        opMode.telemetry.addData("turretAngle: ", turretAngle);
+        Storage.opMode.telemetry.addData("hiveDistanceActual: ", hiveDistanceActual);
+        Storage.opMode.telemetry.addData("hiveHeadingActual: ", hiveHeadingActual);
+        Storage.opMode.telemetry.addData("coordinateTheta: ", coordinateTheta);
+        Storage.opMode.telemetry.addData("robotNormalVelocity: ", robotNormalVelocity);
+        Storage.opMode.telemetry.addData("robotTangentVelocity: ", robotTangentVelocity);
+        Storage.opMode.telemetry.addData("robotHeading: ", robotHeading);
+        Storage.opMode.telemetry.addData("turretVelCompOffset: ", turretVelCompOffset);
+        Storage.opMode.telemetry.addData("hiveDistanceActual: ", hiveDistanceActual);
+        Storage.opMode.telemetry.addData("turretAngle: ", turretAngle);
 
         return(turretAngle);
     }

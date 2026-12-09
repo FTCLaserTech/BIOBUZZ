@@ -44,6 +44,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
+import org.firstinspires.ftc.teamcode.helpers.Storage;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
@@ -63,8 +64,6 @@ import java.util.concurrent.TimeUnit;
 @Configurable
 public class CameraFunctions
 {
-    private OpMode opMode;
-
     /*
      * Variables used for switching cameras.
      */
@@ -97,11 +96,9 @@ public class CameraFunctions
     public HivePosition blueHivePosition = HivePosition.NA;
 
     //@Override
-    public CameraFunctions(HardwareMap hardwareMap, OpMode opModeIn)
+    public CameraFunctions(HardwareMap hardwareMap)
     {
         ElapsedTime runTime = new ElapsedTime();
-
-        opMode = opModeIn;
 
         // Create the AprilTag processor by using a builder.
         aprilTag = new AprilTagProcessor.Builder()
@@ -191,7 +188,7 @@ public class CameraFunctions
     {
         List<AprilTagDetection> currentDetections = null;
         currentDetections = aprilTag.getDetections();
-        opMode.telemetry.addData("# AprilTags Detected", currentDetections.size());
+        Storage.opMode.telemetry.addData("# AprilTags Detected", currentDetections.size());
 
         if(redHive > 20) {redHive = 20;}
         if(redHive < -20) {redHive = -20;}
@@ -213,7 +210,7 @@ public class CameraFunctions
             {
                 AprilTagClusterDetection clusterDet = (AprilTagClusterDetection) detection;
                 String tagName = clusterDet.metadata.name;
-                opMode.telemetry.addLine(String.format("\n==== Tag Cluster (%s)", tagName));
+                Storage.opMode.telemetry.addLine(String.format("\n==== Tag Cluster (%s)", tagName));
                 double roll = Math.abs(detection.ftcPose.roll);
                 if(tagName.matches("RED AUDIENCE"))
                 {
@@ -237,9 +234,9 @@ public class CameraFunctions
                 }
 
                 //opMode.telemetry.addLine(String.format("Percent tags found: %d", clusterDet.percentClusterFound));
-                opMode.telemetry.addLine(String.format("XYZ %6.1f %6.1f %6.1f  (inch)", detection.ftcPose.x, detection.ftcPose.y, detection.ftcPose.z));
-                opMode.telemetry.addLine(String.format("PRY %6.1f %6.1f %6.1f  (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
-                opMode.telemetry.addLine(String.format("RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", detection.ftcPose.range, detection.ftcPose.bearing, detection.ftcPose.elevation));
+                Storage.opMode.telemetry.addLine(String.format("XYZ %6.1f %6.1f %6.1f  (inch)", detection.ftcPose.x, detection.ftcPose.y, detection.ftcPose.z));
+                Storage.opMode.telemetry.addLine(String.format("PRY %6.1f %6.1f %6.1f  (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
+                Storage.opMode.telemetry.addLine(String.format("RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", detection.ftcPose.range, detection.ftcPose.bearing, detection.ftcPose.elevation));
             }
         }   // end for() loop
 
@@ -256,7 +253,7 @@ public class CameraFunctions
         else
             blueHivePosition = HivePosition.SCORING;
 
-        opMode.telemetry.addLine("blueHive" + blueHive + " | redHive" + redHive);
+        Storage.opMode.telemetry.addLine("blueHive" + blueHive + " | redHive" + redHive);
 
         if(teamColor == Robot.TeamColor.RED)
             return(redHivePosition);
