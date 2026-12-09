@@ -32,24 +32,15 @@ public class BasicTeleOp extends OpMode
     enum AutoManual {AUTO, MANUAL};
     AutoManual autoManual = AutoManual.MANUAL;
 
-    public static double headingScaler = 3.0;
-    public static double positionScalerAim = 10.0;
-    public static double positionScalerRange = 1.0;
-    int IMUReset = 0;
     double stickForward;
     double stickSideways;
     double stickRotate;
-    double stickForwardRotated;
-    double stickSidewaysRotated;
-    double imuHeading = 0.0;
-    double adjustedHeading = 0.0;
     double speedMultiplier = 1.0;
     double rotationMultiplier = 1.0;
 
     double turretAngle = 0.0;
 
-    //double launcherVelocity = 0.0;
-    double storedlauncherVelocity = 800.0;
+    double storedlauncherVelocity = 2160.0;
 
 
     /*
@@ -66,9 +57,8 @@ public class BasicTeleOp extends OpMode
         cameraFunctions = new CameraFunctions(hardwareMap);
         autoAim = new AutoAim();
 
-
+        robot.teamColor = Storage.teamColor;
         /*
-        extras.teamColor = extras.readTeamColor();
         if (extras.teamColor == ExtraOpModeFunctions.TeamColor.RED)
         {
             extras.lights.setLightColor(ExtraOpModeFunctions.Lights.Light_Red);
@@ -81,9 +71,6 @@ public class BasicTeleOp extends OpMode
             extras.blinkinLedDriver.setPattern(extras.pattern);
         }
         */
-
-        // Tell the driver that initialization is complete.
-        //telemetry.addData("Status", "Initialized");
     }
 
     /*
@@ -106,7 +93,7 @@ public class BasicTeleOp extends OpMode
         // turn on/off streaming and check the hive position if on
         if(cameraFunctions.isStreamingOn())
         {
-            telemetry.addLine("Y to turn OFF streaming");
+            telemetry.addLine("Y to turn OFF AprilTag check");
             telemetry.addData("Hive Position: ", cameraFunctions.checkHivePosition(robot.teamColor));
             if(gamepad1.yWasPressed())
             {
@@ -115,7 +102,7 @@ public class BasicTeleOp extends OpMode
         }
         else
         {
-            telemetry.addLine("Y to turn ON streaming");
+            telemetry.addLine("Y to turn ON AprilTag check");
             if(gamepad1.yWasPressed())
             {
                 cameraFunctions.resumeStreaming();
@@ -158,13 +145,13 @@ public class BasicTeleOp extends OpMode
         */
         stickForward = gamepad1.left_stick_y * speedMultiplier;
         stickSideways = gamepad1.left_stick_x * speedMultiplier;
-        stickRotate = gamepad1.right_stick_x;
+        stickRotate = gamepad1.right_stick_x*Math.abs(gamepad1.right_stick_x);
         if(true) // false = robot centric; true = field centric
         { // field centric
             DrivePowers powers = ManualDrive.fieldCentric(
                     -stickForward,
                     -stickSideways,
-                    -(stickRotate*Math.abs(stickRotate)),
+                    -stickRotate,
                     follower.pose().heading()
             );
             follower.manual(powers);
@@ -172,11 +159,11 @@ public class BasicTeleOp extends OpMode
         }
         else
         { // robot centric
-            follower.manual(-stickForward, -stickSideways, -(stickRotate*Math.abs(stickRotate)));
+            follower.manual(-stickForward, -stickSideways, -stickRotate);
             follower.update();
         }
-        Pose pose = follower.pose();
-        telemetry.addLine(String.format("robot Position: %6.3f, %6.3f, %6.3f", pose.x(), pose.y(),Math.toDegrees(pose.heading())));
+        Pose currentPose = follower.pose();
+        telemetry.addLine(String.format("robot Position: %6.3f, %6.3f, %6.3f", currentPose.x(), currentPose.y(),Math.toDegrees(currentPose.heading())));
 
         telemetry.addData("GP2 left bumper to switch Auto/Manual: ", autoManual);
         if(gamepad2.leftBumperWasPressed())
@@ -187,20 +174,9 @@ public class BasicTeleOp extends OpMode
                 autoManual = AutoManual.AUTO;
         }
 
-        Pose currentPose = follower.pose();
-        if(autoManual == AutoManual.AUTO)
-        {
-            // calculate some values needed for auto pose
-            // which hive is target?
-            // robot-target distance (X-Y projection, no Z)
-            // robot-target normal velocity
-            // robot-target tanget velocity
-        }
-
         /*
         Launcher
         */
-        // add a manual to auto switch
         if(autoManual == AutoManual.MANUAL)
         {
             if (gamepad1.dpadDownWasPressed())
@@ -212,7 +188,7 @@ public class BasicTeleOp extends OpMode
                 robot.setLauncherTargetRPM(robot.getLauncherTargetRPM() + 25.0);
             }
 
-            // launcher  function
+            // launcher  on/off
             if (gamepad1.xWasPressed())
             {
                 if (robot.getLauncherTargetRPM() == 0.0)

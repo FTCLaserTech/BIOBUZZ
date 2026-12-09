@@ -24,7 +24,7 @@ public class Turret
     private double turretRatio = 2.75;
     private double servoRatio = 3.2;
     private double turretServoRatio = servoRatio/turretRatio;
-    private double turretPositionOffset = 0.0;
+    private double turretPositionOffsetDegrees = 0.0;
     //private double motorGear = 20.0;
     //private double turretGear = 176.0;
 
@@ -72,13 +72,13 @@ public class Turret
     public double servoPositionToTurretPosition(double servoPosition)
     {
         double servoRotation = servoPosition * 360.0 - 180.0;
-        double turretPosition = servoRotation * turretServoRatio - turretPositionOffset;
+        double turretPosition = servoRotation * turretServoRatio - turretPositionOffsetDegrees;
         return (turretPosition);
     }
 
     public double turretPositionToServoPosition(double turretPosition)
     {
-        double servoRotation = (turretPosition + turretPositionOffset) / turretServoRatio;
+        double servoRotation = (turretPosition + turretPositionOffsetDegrees) / turretServoRatio;
         double servoPosition = (servoRotation + 180.0) / 360.0;
         Storage.opMode.telemetry.addData("turretPosition: ", turretPosition);
         Storage.opMode.telemetry.addData("servoPosition: ", servoPosition);
