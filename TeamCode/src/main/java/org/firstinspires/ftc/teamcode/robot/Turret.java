@@ -63,6 +63,13 @@ public class Turret
         switch (turretControl)
         { // servo
             case SERVO:
+                if ( turretTargetPositionDegrees > 90.0)
+                {
+                    turretTargetPositionDegrees = 90.0;
+                } else if (turretTargetPositionDegrees < -90.0)
+                {
+                    turretTargetPositionDegrees = -90.0;
+                }
                 turretServo.setPosition(turretPositionToServoPosition(turretTargetPositionDegrees));
             case MOTOR:
                 break;

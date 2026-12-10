@@ -98,8 +98,8 @@ public class AutoPositions
         flowerPos1 = poseFactory.of(36, 38, 135);
         flowerPos2 = poseFactory.of(20, 49, 180);
         flowerPosOPP = poseFactory.of(41,126,180);
-        flowerPosOPP2 = poseFactory.of(49,124,90);
-        pickupFlowerOPP = poseFactory.of(49,126,90);
+        flowerPosOPP2 = poseFactory.of(49,122,90);
+        pickupFlowerOPP = poseFactory.of(49,123,90);
         pickupFlower = poseFactory.of(20,48,180);
         flowerPath1 = poseFactory.of(49,123,240);
         flowerPath2 = poseFactory.of(19,60,240);

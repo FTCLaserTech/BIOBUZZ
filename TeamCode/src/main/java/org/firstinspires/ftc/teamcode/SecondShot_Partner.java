@@ -130,33 +130,28 @@ public class SecondShot_Partner extends OpMode
         Command checkhiveposition3 = match(() -> cameraFunctions.checkHivePosition(robot.teamColor), hiveCases3);
 
 
-        Command scoringShoot2 = sequential(
-                follow(follower, autoPositions.moveToFlower),
-                instant(() -> robot.ballsShoot()),
-                waitMs(2000),
-                instant(() -> robot.ballsStop())
-                //checkhiveposition3
+        Command park = sequential(
+                follow(follower, autoPositions.park2)
         );
 
-        Command scoringShootOpposite = sequential(
-                follow(follower, autoPositions.moveToCornerFromScoringLaunch),
+        Command Corner= sequential(
+                follow(follower, autoPositions.goToCorner),
                 instant(() -> robot.ballsShoot()),
                 waitMs(2000),
                 instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.moveFromCornerToScoring),
-                follow(follower, autoPositions.shootOnOppositeSide),
+                follow(follower, autoPositions.movefromcornertoscoreOPP),
                 instant(() -> robot.ballsShoot()),
                 waitMs(2000),
                 instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.park2)
-                );
 
+        );
 
-        EnumMap<CameraFunctions.HivePosition, Command> hiveCases2 = new EnumMap<>(Map.of(
-                CameraFunctions.HivePosition.NA, scoringShootOpposite,
-                CameraFunctions.HivePosition.AUDIENCE, scoringShootOpposite,
-                CameraFunctions.HivePosition.SCORING, scoringShoot2
-        ));
+            EnumMap<CameraFunctions.HivePosition, Command> hiveCases2 = new EnumMap<>(Map.of(
+                    CameraFunctions.HivePosition.NA, park,
+                    CameraFunctions.HivePosition.AUDIENCE,Corner,
+                    CameraFunctions.HivePosition.SCORING, park
+                    ));
         Command checkhiveposition2 = match(() -> cameraFunctions.checkHivePosition(robot.teamColor), hiveCases2);
 
         Command parkSequence = sequential(
@@ -186,15 +181,8 @@ public class SecondShot_Partner extends OpMode
                 instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.backupFromOPPFlower),
                 instant(() -> robot.flowerUP()),
-                follow(follower, autoPositions.goToCorner),
-                instant(() -> robot.ballsShoot()),
-                waitMs(2000),
-                instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.movefromcornertoscoreOPP),
-                instant(() -> robot.ballsShoot()),
-                waitMs(2000),
-                instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.park2)
+                checkhiveposition2
+
 
 
 

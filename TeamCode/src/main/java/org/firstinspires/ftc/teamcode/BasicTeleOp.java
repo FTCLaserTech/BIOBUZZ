@@ -1,8 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-import static java.lang.Math.atan2;
-import static java.lang.Math.sqrt;
-
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 
@@ -40,7 +37,8 @@ public class BasicTeleOp extends OpMode
 
     double turretAngle = 0.0;
 
-    double storedlauncherVelocity = 2160.0;
+    double targetLauncherRPM = 2160.0;
+    double storedlauncherRPM = 2160.0;
 
 
     /*
@@ -181,32 +179,32 @@ public class BasicTeleOp extends OpMode
         {
             if (gamepad1.dpadDownWasPressed())
             {
-                robot.setLauncherTargetRPM(robot.getLauncherTargetRPM() - 25.0);
+                targetLauncherRPM = robot.getLauncherTargetRPM() - 25.0;
             }
             if (gamepad1.dpadUpWasPressed())
             {
-                robot.setLauncherTargetRPM(robot.getLauncherTargetRPM() + 25.0);
+                targetLauncherRPM = robot.getLauncherTargetRPM() + 25.0;
             }
-
-            // launcher  on/off
-            if (gamepad1.xWasPressed())
-            {
-                if (robot.getLauncherTargetRPM() == 0.0)
-                {
-                    robot.setLauncherTargetRPM(storedlauncherVelocity);
-                } else
-                {
-                    storedlauncherVelocity = robot.getLauncherTargetRPM();
-                    robot.setLauncherTargetRPM(0.0);
-                }
-            }
-            //robot.setLauncherTargetRPM(launcherVelocity);
         }
         else // auto launcher
         {
-            robot.setLauncherTargetRPM(autoAim.calcLauncherSpeed(0.0,0.0));
+            targetLauncherRPM = autoAim.calcLauncherSpeed(0.0,0.0);
+        }
+        // launcher  on/off
+        if (gamepad1.xWasPressed())
+        {
+            if (robot.getLauncherTargetRPM() == 0.0)
+             {
+                targetLauncherRPM = storedlauncherRPM;
+            }
+            else
+            {
+                storedlauncherRPM = robot.getLauncherTargetRPM();
+                robot.setLauncherTargetRPM(0.0);
+            }
         }
         // recalc and update the launcher speed each time through the loop
+        robot.setLauncherTargetRPM(targetLauncherRPM);
         robot.updateLauncher();
         telemetry.addData("Launcher Target RPM: ", robot.getLauncherTargetRPM());
         telemetry.addData("Launcher Actual RPM: ", robot.getLauncherActualRPM());

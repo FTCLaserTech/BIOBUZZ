@@ -19,8 +19,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 public class Constants
 {
     private enum RobotType {THB, BIOBUZZ};
-    //private static RobotType robotType = RobotType.THB;
-    private static RobotType robotType = RobotType.BIOBUZZ;
+    private static RobotType robotType = RobotType.THB;
+    //private static RobotType robotType = RobotType.BIOBUZZ;
 
     public static MecanumConfig drivetrainConfig = new MecanumConfig(c ->
     {
