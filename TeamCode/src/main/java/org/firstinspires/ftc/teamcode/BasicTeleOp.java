@@ -39,6 +39,7 @@ public class BasicTeleOp extends OpMode
 
     double targetLauncherRPM = 2160.0;
     double storedlauncherRPM = 2160.0;
+    boolean launcherOn = true;
 
 
     /*
@@ -196,14 +197,19 @@ public class BasicTeleOp extends OpMode
             if (robot.getLauncherTargetRPM() == 0.0)
              {
                 targetLauncherRPM = storedlauncherRPM;
+                launcherOn = true;
             }
             else
             {
+                launcherOn = false;
                 storedlauncherRPM = robot.getLauncherTargetRPM();
-                robot.setLauncherTargetRPM(0.0);
             }
         }
         // recalc and update the launcher speed each time through the loop
+        if(launcherOn == false)
+        {
+            targetLauncherRPM = 0.0;
+        }
         robot.setLauncherTargetRPM(targetLauncherRPM);
         robot.updateLauncher();
         telemetry.addData("Launcher Target RPM: ", robot.getLauncherTargetRPM());
