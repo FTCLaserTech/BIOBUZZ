@@ -16,8 +16,8 @@ public class AutoPositions
     public final Pose cornerPickupPos3;
     public final Pose point6;
     public final Pose point7;
-    public final Pose point9Shoot1;
-    public final Pose point9Shoot2;
+    //public final Pose point9Shoot1;
+    //public final Pose point9Shoot2;
     public final Pose point10;
     public final Pose flowerPos1;
     public final Pose flowerPos2;
@@ -64,29 +64,51 @@ public class AutoPositions
 
     public AutoPositions(PoseFactory poseFactory)
     {
+        /*
         path1Start = poseFactory.of(108, 137.5, 0);
+        path1StartOPP = poseFactory.of(109, 10,0);
         path1StartOPP = poseFactory.of(109, 11,0);
         scoringShootingPosition = poseFactory.of(110, 134, 45);
         cornerPickupPos3 = poseFactory.of(131, 137, 0);
         point6 = poseFactory.of(108, 130, 270);
         point7 = poseFactory.of(108, 21, 270);
-        point9Shoot1 = poseFactory.of(82.0599, 10, 180);
-        point9Shoot2 = poseFactory.of(82.0599, 10, 90);
         point10 = poseFactory.of(85, 10, 90);
         flowerPos1 = poseFactory.of(108, 106, 315);
         flowerPos2 = poseFactory.of(124, 95, 0);
         flowerPosOPP = poseFactory.of(103,18,0);
         flowerPosOPP2 = poseFactory.of(95,20,270);
-        pickupFlowerOPP = poseFactory.of(95,18,270);
-        pickupFlower = poseFactory.of(124,96,0);
-        flowerPath1 = poseFactory.of(95,21,60);
-        flowerPath2 = poseFactory.of(125,84,60);
         parkingPosition1 = poseFactory.of(109,131,90);
         parkingPosition2 = poseFactory.of(127,50,90);
         parkingPosition3 = poseFactory.of(94,33,45);
         parkingPosition4 = poseFactory.of(129,23,0);
-        corner1 = poseFactory.of(120,8,0);
-        corner2 = poseFactory.of(131,8,0);
+        corner1 = poseFactory.of(120,5,0);
+        corner2 = poseFactory.of(131,5,0);
+        */
+
+
+        path1Start = poseFactory.of(36, 6.5, 180);
+        path1StartOPP = poseFactory.of(35, 133,180);
+        scoringShootingPosition = poseFactory.of(34, 12, 225);
+        cornerPickupPos3 = poseFactory.of(13, 7, 180);
+        point6 = poseFactory.of(36, 14, 90);
+        point7 = poseFactory.of(36, 123, 90);
+        //point9Shoot1 = poseFactory.of(82.0599, 10, 0);
+        //point9Shoot2 = poseFactory.of(82.0599, 10, 270);
+        point10 = poseFactory.of(59, 134, 270);
+        flowerPos1 = poseFactory.of(36, 38, 135);
+        flowerPos2 = poseFactory.of(20, 49, 180);
+        flowerPosOPP = poseFactory.of(41,126,180);
+        flowerPosOPP2 = poseFactory.of(49,124,90);
+        pickupFlowerOPP = poseFactory.of(49,126,90);
+        pickupFlower = poseFactory.of(20,48,180);
+        flowerPath1 = poseFactory.of(49,123,240);
+        flowerPath2 = poseFactory.of(19,60,240);
+        parkingPosition1 = poseFactory.of(35,13,270);
+        parkingPosition2 = poseFactory.of(17,94,270);
+        parkingPosition3 = poseFactory.of(50,111,225);
+        parkingPosition4 = poseFactory.of(15,121,180);
+        corner1 = poseFactory.of(24,136,180);
+        corner2 = poseFactory.of(13,136,180);
 
 
 

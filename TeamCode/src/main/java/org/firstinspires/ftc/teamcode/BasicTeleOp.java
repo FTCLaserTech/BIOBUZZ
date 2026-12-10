@@ -262,22 +262,17 @@ public class BasicTeleOp extends OpMode
 
         if(gamepad2.rightBumperWasPressed())
         {
-            if(robot.teamColor == Robot.TeamColor.RED)
-            {
-                follower.setPose(new Pose(72.0, 72.0, Math.toRadians(0.0)));
-            }
-            else
-            {
-                follower.setPose(new Pose(72.0, 72.0, Math.toRadians(180.0)));
-            }
+            follower.setPose(new Pose(72.0, 72.0, Math.toRadians(0.0)));
         }
         if(gamepad2.aWasPressed())
         {
-            follower.setPose(new Pose(144.0,0.0,Math.toRadians(0.0)));
+            //follower.setPose(new Pose(10.672,8.703,Math.toRadians(180.0)));
+            follower.setPose(new Pose(8.333,9.099,Math.toRadians(180.0)));
         }
         if(gamepad2.bWasPressed())
         {
-            follower.setPose(new Pose(144.0,144.0,Math.toRadians(0.0)));
+            //follower.setPose(new Pose(10.462,136.624,Math.toRadians(180.0)));
+            follower.setPose(new Pose(11.822,138.129,Math.toRadians(180.0)));
         }
         if(gamepad2.xWasPressed())
         {

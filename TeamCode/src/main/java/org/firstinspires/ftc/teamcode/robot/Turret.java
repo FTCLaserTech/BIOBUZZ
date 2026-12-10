@@ -42,7 +42,7 @@ public class Turret
         turretMotor.setVelocity(0.0);
 
         turretServo = hardwareMap.get(Servo.class,"turretServo");
-        turretServo.setDirection(Servo.Direction.REVERSE);
+        turretServo.setDirection(Servo.Direction.FORWARD);
 
         turretHomeSensor = hardwareMap.get(TouchSensor.class, "turretHomeSensor");
     }
