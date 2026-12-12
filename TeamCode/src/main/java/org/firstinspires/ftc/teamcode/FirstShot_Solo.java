@@ -144,12 +144,11 @@ public class FirstShot_Solo extends OpMode
 
         Command underHive = sequential(
                 follow(follower, autoPositions.reverseForUnderHive),
-                waitMs(1000),
                 follow(follower, autoPositions.shootOnOppositeSide),
                 instant(() -> robot.flowerDown()),
                 follow(follower, autoPositions.OPPFlower),
-                instant(() -> robot.ballsIntake()),
-                waitMs(1000),
+                instant(() -> robot.ballsShoot()),
+                waitMs(3000),
                 instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.backupFromOPPFlower),
                 instant(() -> robot.flowerUP()),

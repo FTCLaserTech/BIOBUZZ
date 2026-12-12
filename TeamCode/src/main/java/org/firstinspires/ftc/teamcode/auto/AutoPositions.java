@@ -96,10 +96,10 @@ public class AutoPositions
         //point9Shoot2 = poseFactory.of(82.0599, 10, 270);
         point10 = poseFactory.of(59, 134, 270);
         flowerPos1 = poseFactory.of(36, 38, 135);
-        flowerPos2 = poseFactory.of(20, 49, 180);
+        flowerPos2 = poseFactory.of(20, 47, 180);
         flowerPosOPP = poseFactory.of(41,126,180);
-        flowerPosOPP2 = poseFactory.of(49,122,90);
-        pickupFlowerOPP = poseFactory.of(49,123,90);
+        flowerPosOPP2 = poseFactory.of(49,120,90);
+        pickupFlowerOPP = poseFactory.of(49,124,90);
         pickupFlower = poseFactory.of(20,48,180);
         flowerPath1 = poseFactory.of(49,123,240);
         flowerPath2 = poseFactory.of(19,60,240);
@@ -126,7 +126,6 @@ public class AutoPositions
         shootOnOppositeSide2 = Paths.line(flowerPos2, point10).linear(flowerPos2, point10); // turn back to shoot pollen from the flower
         waitToShoot = Paths.path(
                 Paths.curve(path1StartOPP, flowerPosOPP, flowerPosOPP2).linear(path1StartOPP, flowerPosOPP2));
-                //Paths.line(path1StartOPP, flowerPickupOPP, flowerPickupOPP2).linear(path1StartOPP, flowerPickupOPP2));
         moveFromOPPFlowerToOPPSide = Paths.path(
                 Paths.line(flowerPosOPP2, point7).linear(flowerPosOPP2, point7),          // turn to flower to pick up
                 Paths.line( point7, point6).linear(point7, point6));// turn to flower to pick up

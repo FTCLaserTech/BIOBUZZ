@@ -22,7 +22,7 @@ public class ShooterTester2 extends OpMode
     //private Intake intake;
     private Robot robot;
 
-    public static double launcherRPMIncrement = 10.0;
+    public static double launcherRPMIncrement = 100.0;
 
     double targetLauncherRPM = 0.0;
     double storedlauncherVelocity = 2160.0;
