@@ -119,8 +119,8 @@ public class CameraFunctions
         resumeStreaming();
 
         // Set Exposure and Gain.
-        exposure = 3;
-        gain = 50;
+        exposure = 6;
+        gain = 250;
         ExposureControl exposureControl = visionPortal.getCameraControl(ExposureControl.class);
         exposureControl.setMode(ExposureControl.Mode.Manual);
         exposureControl.setExposure((long)exposure, TimeUnit.MILLISECONDS);

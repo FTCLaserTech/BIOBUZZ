@@ -149,14 +149,14 @@ public class SecondShot_Partner extends OpMode
 
             EnumMap<CameraFunctions.HivePosition, Command> hiveCases2 = new EnumMap<>(Map.of(
                     CameraFunctions.HivePosition.NA, park,
-                    CameraFunctions.HivePosition.AUDIENCE,Corner,
+                    CameraFunctions.HivePosition.AUDIENCE,park,
                     CameraFunctions.HivePosition.SCORING, park
                     ));
         Command checkhiveposition2 = match(() -> cameraFunctions.checkHivePosition(robot.teamColor), hiveCases2);
 
         Command parkSequence = sequential(
-                instant(() -> robot.flowerUP()),
                 follow(follower, autoPositions.moveFromOPPFlowerToOPPSide),
+                follow(follower, autoPositions.shootFlower),
                 instant(() -> robot.ballsShoot()),
                 waitMs(2000),
                 instant(() -> robot.ballsStop()),
@@ -168,26 +168,27 @@ public class SecondShot_Partner extends OpMode
                 instant(() -> robot.ballsStop()),
                 follow(follower,autoPositions.backupFromFlower),
                 instant(() -> robot.flowerUP()),
-                follow(follower, autoPositions.shootFlower),
+                follow(follower, autoPositions.shootOnOppositeSide),
                 instant(() -> robot.ballsShoot()),
                 waitMs(1000),
                 instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.park1)
+                follow(follower, autoPositions.park2)
                 );
 
         Command startSequence = sequential(
+                instant(() -> robot.ballsShoot()),
+                waitMs(2000),
+                instant(() -> robot.ballsStop()),
+                instant(() -> robot.flowerDown()),
+                follow(follower, autoPositions.OPPFlower),
                 instant(() -> robot.ballsShoot()),
                 waitMs(3000),
                 instant(() -> robot.ballsStop()),
                 follow(follower, autoPositions.backupFromOPPFlower),
                 instant(() -> robot.flowerUP()),
-                waitMs(1000),
-                checkhiveposition2
-
-
-
-
-        );
+                follow(follower, autoPositions.park2),
+                instant(() -> robot.ballsStop())
+                );
         EnumMap<CameraFunctions.HivePosition, Command> hiveCases1 = new EnumMap<>(Map.of(
                 CameraFunctions.HivePosition.NA, parkSequence,
                 CameraFunctions.HivePosition.AUDIENCE, startSequence,
@@ -200,12 +201,6 @@ public class SecondShot_Partner extends OpMode
                 race(
                         AutoCommands.checkHivePosition(cameraFunctions,robot.teamColor, CameraFunctions.HivePosition.AUDIENCE),
                         waitMs(5000)),
-                instant(() -> robot.ballsShoot()),
-                waitMs(2000),
-                instant(() -> robot.ballsStop()),
-                instant(() -> robot.flowerDown()),
-                follow(follower, autoPositions.OPPFlower),
-                waitMs(5000),
                 checkhiveposition1
         );
 
