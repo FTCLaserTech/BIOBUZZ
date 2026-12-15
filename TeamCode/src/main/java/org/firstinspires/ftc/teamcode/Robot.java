@@ -5,6 +5,9 @@ import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.Prism.Color;
+import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver;
+import org.firstinspires.ftc.teamcode.Prism.PrismAnimations;
 import org.firstinspires.ftc.teamcode.robot.Ballstop;
 import org.firstinspires.ftc.teamcode.robot.FlowerFlipper;
 import org.firstinspires.ftc.teamcode.robot.Intake;
@@ -21,7 +24,7 @@ public class Robot
 
     public enum RobotStartPosition {STRAIGHT, LEFT, RIGHT};
     public enum TeamColor{RED,BLUE};
-    public TeamColor teamColor = TeamColor.BLUE;
+    public static TeamColor teamColor = TeamColor.BLUE;
 
     public static final double PI = 3.14159265;
 
@@ -38,6 +41,9 @@ public class Robot
     public DigitalChannel beamBreak3b;
     public Lights lights = null;
 
+    private GoBildaPrismDriver prism;
+    private PrismAnimations.Solid allianceSolid;
+
     //public SimpleFeedforward launcherController = new SimpleFeedforward(0.00042, 0.0, 0.0);
 
     public Robot(HardwareMap hardwareMap)
@@ -51,6 +57,7 @@ public class Robot
         turret = new Turret(hardwareMap);
 
     }
+
 
     public void setTurretTargetPositionDegrees(double turretTargetPositionDegrees)
     {
@@ -95,6 +102,7 @@ public class Robot
         flowerFlipper.setFlowerFlipper(FlowerFlipper.FlowerFlipperStates.DOWN);
         intake.setIntake(Intake.IntakeStates.REVERSE);
     }
+
 
     public double getLauncherTargetRPM()
     {
@@ -188,5 +196,6 @@ public class Robot
             }
         }
     }
+
 }
 

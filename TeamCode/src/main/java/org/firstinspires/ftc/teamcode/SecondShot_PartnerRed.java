@@ -5,7 +5,6 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.match;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -26,7 +25,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 @Autonomous
-public class SecondShot_Partnertest extends OpMode
+public class SecondShot_PartnerRed extends OpMode
 {
     private Follower follower;
     private Robot robot;
@@ -66,6 +65,7 @@ public class SecondShot_Partnertest extends OpMode
                 robot.teamColor = Robot.TeamColor.BLUE;
         }
 
+
         // turn on/off streaming and check the hive position if on
         if(cameraFunctions.isStreamingOn())
         {
@@ -94,6 +94,66 @@ public class SecondShot_Partnertest extends OpMode
 
     {
         cameraFunctions.resumeStreaming();
+
+        Command stayshoot = sequential(
+                follow(follower, autoPositions.shootFlower),
+                instant(() -> robot.ballsShoot()),
+                waitMs(2000),
+                instant(() -> robot.ballsStop()),
+                follow(follower, autoPositions.park1)
+        );
+
+        Command underHive = sequential(
+                waitMs(1000),
+                follow(follower, autoPositions.reverseForUnderHive),
+                waitMs(2000),
+                instant(() -> robot.ballsOuttake()),
+                follow(follower, autoPositions.shootOnOppositeSide),
+                instant(() -> robot.ballsStop()),
+                waitMs(2000),
+                follow(follower, autoPositions.goToOppositeFlower),
+                instant(() -> robot.flowerDown()),
+                follow(follower, autoPositions.OPPFlower),
+                instant(() -> robot.ballsShoot()),
+                waitMs(3000),
+                instant(() -> robot.ballsStop()),
+                instant(() -> robot.flowerUP()),
+                follow(follower, autoPositions.park2)
+
+
+        );
+
+        EnumMap<CameraFunctions.HivePosition, Command> hiveCases3 = new EnumMap<>(Map.of(
+                CameraFunctions.HivePosition.NA, underHive,
+                CameraFunctions.HivePosition.AUDIENCE, underHive,
+                CameraFunctions.HivePosition.SCORING, stayshoot
+        ));
+        Command checkhiveposition3 = match(() -> cameraFunctions.checkHivePosition(robot.teamColor), hiveCases3);
+
+
+        Command park = sequential(
+                follow(follower, autoPositions.park2)
+        );
+
+        Command Corner= sequential(
+                follow(follower, autoPositions.goToCorner),
+                instant(() -> robot.ballsShoot()),
+                waitMs(2000),
+                instant(() -> robot.ballsStop()),
+                follow(follower, autoPositions.movefromcornertoscoreOPP),
+                instant(() -> robot.ballsShoot()),
+                waitMs(2000),
+                instant(() -> robot.ballsStop()),
+                follow(follower, autoPositions.park2)
+
+        );
+
+        EnumMap<CameraFunctions.HivePosition, Command> hiveCases2 = new EnumMap<>(Map.of(
+                CameraFunctions.HivePosition.NA, park,
+                CameraFunctions.HivePosition.AUDIENCE,park,
+                CameraFunctions.HivePosition.SCORING, park
+        ));
+        Command checkhiveposition2 = match(() -> cameraFunctions.checkHivePosition(robot.teamColor), hiveCases2);
 
         Command parkSequence = sequential(
                 follow(follower, autoPositions.moveFromOPPFlowerToOPPSide),
@@ -151,8 +211,6 @@ public class SecondShot_Partnertest extends OpMode
         schedule(firstSequence);
 
         //robot.setLauncherTargetRPM(2500);
-
-        ;
 
 
     }
