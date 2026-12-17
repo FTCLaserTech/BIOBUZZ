@@ -9,17 +9,19 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class FlowerFlipper
 {
-    private Servo flowerFlipper;
+    private Servo flowerFlipper1;
+    private Servo flowerFlipper2;
 
     public FlowerFlipper(HardwareMap hardwareMap)
     {
-        flowerFlipper = hardwareMap.get(Servo.class, "flowerFlipper");
+        flowerFlipper1 = hardwareMap.get(Servo.class, "flowerFlipper1");
+        flowerFlipper2 = hardwareMap.get(Servo.class, "flowerFlipper2");
 
     }
 
     public enum FlowerFlipperStates {NA, DOWN, UP};
     FlowerFlipperStates currentflowerFlipperState = FlowerFlipperStates.NA;
-    public void setFlowerFlipper (FlowerFlipperStates flowerFlipperState)
+    public void setFlowerFlipper(FlowerFlipperStates flowerFlipperState)
     {
         switch (flowerFlipperState)
         {
@@ -44,11 +46,13 @@ public class FlowerFlipper
 
     private void flipperUP()
     {
-        flowerFlipper.setPosition(0.525);
+        flowerFlipper1.setPosition(0.0);
+        flowerFlipper2.setPosition(1.0);
     }
 
     private void flipperDown()
     {
-        flowerFlipper.setPosition(0.0);
+        flowerFlipper1.setPosition(1.0);
+        flowerFlipper2.setPosition(0.0);
     }
 }

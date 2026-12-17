@@ -81,7 +81,7 @@ public class BasicTeleOp extends OpMode
         // select the color
         telemetry.addLine("X to switch color");
         telemetry.addData("Color: ", robot.teamColor);
-        if(gamepad1.xWasPressed())
+        if(gamepad1.aWasPressed())
         {
             if(robot.teamColor == Robot.TeamColor.BLUE)
                 robot.teamColor = Robot.TeamColor.RED;
@@ -243,6 +243,17 @@ public class BasicTeleOp extends OpMode
         /*
         Intake and Ballstop
         */
+
+        if (gamepad2.dpadUpWasPressed())
+        {
+            robot.flowerUP();
+        }
+
+        if(gamepad2.dpadDownWasPressed())
+        {
+            robot.flowerDown();
+        }
+
         if (gamepad1.right_trigger > 0)
         {
             robot.ballsShoot();

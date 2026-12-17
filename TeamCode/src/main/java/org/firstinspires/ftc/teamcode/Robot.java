@@ -5,7 +5,6 @@ import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.Prism.Color;
 import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver;
 import org.firstinspires.ftc.teamcode.Prism.PrismAnimations;
 import org.firstinspires.ftc.teamcode.robot.Ballstop;
@@ -71,23 +70,23 @@ public class Robot
 
     public void ballsIntake()
     {
-        ballStop.setBallStop(Ballstop.BallStopStates.STOPBALLS);
+        ballStop.ballStopOn();
         intake.setIntake(Intake.IntakeStates.FORWARD);
     }
     public void ballsOuttake()
     {
-        ballStop.setBallStop(Ballstop.BallStopStates.STOPBALLS);
+        ballStop.ballStopOff();
         intake.setIntake(Intake.IntakeStates.REVERSE);
     }
 
     public void ballsShoot()
     {
         intake.setIntake(Intake.IntakeStates.FORWARD_SLOW);
-        ballStop.setBallStop(Ballstop.BallStopStates.RELEASEBALLS);
+        ballStop.ballStopOff();
     }
     public void ballsStop()
     {
-        ballStop.setBallStop(Ballstop.BallStopStates.STOPBALLS);
+        ballStop.ballStopOn();
         intake.setIntake(Intake.IntakeStates.OFF);
     }
 

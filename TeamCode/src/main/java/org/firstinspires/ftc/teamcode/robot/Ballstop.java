@@ -9,13 +9,13 @@ public class Ballstop
 
     public Ballstop(HardwareMap hardwareMap)
     {
-        ballStop = hardwareMap.get(Servo.class, "ballStop");
+        ballStop = hardwareMap.get(Servo.class, "flipFlop");
 
     }
 
     public enum BallStopStates {NA, RELEASEBALLS, STOPBALLS};
     BallStopStates currentBallStopState = BallStopStates.NA;
-    public void setBallStop (BallStopStates ballStopState)
+    private void setBallStop (BallStopStates ballStopState)
     {
         switch (ballStopState)
         {
@@ -38,12 +38,12 @@ public class Ballstop
         }
     }
 
-    private void ballStopOn()
+    public void ballStopOn()
     {
-        ballStop.setPosition(0.525);
+        ballStop.setPosition(1.0);
     }
 
-    private void ballStopOff()
+    public void ballStopOff()
     {
         ballStop.setPosition(0.0);
     }
