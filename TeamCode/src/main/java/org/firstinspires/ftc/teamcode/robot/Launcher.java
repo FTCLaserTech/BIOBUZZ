@@ -25,7 +25,7 @@ public class Launcher
 
     public static double kS = 0.0;
     public static double kV = 0.000296;
-    public static double bbTolerance = 0.0; //0.95;
+    public static double bbTolerance = 0.95; //0.95;
 
     private Controller launcherSFF = Controller.staticFeedforward(kS);
     private Controller launcherPFF = Controller.proportionalFeedforward(kV);
