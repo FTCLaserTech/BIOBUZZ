@@ -15,11 +15,12 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.helpers.Storage;
 
 public class Constants
 {
-    private enum RobotType {THB, BIOBUZZ};
-    private static RobotType robotType = RobotType.THB;
+    //private enum RobotType {THB, BIOBUZZ};
+    //private static RobotType robotType = RobotType.THB;
     //private static RobotType robotType = RobotType.BIOBUZZ;
 
     public static MecanumConfig drivetrainConfig = new MecanumConfig(c ->
@@ -37,7 +38,7 @@ public class Constants
 
     public static PinpointConfig localizerConfig = new PinpointConfig(c ->
     {
-        switch (robotType)
+        switch (Storage.robotType)
         {
             case THB:
                 c.name.set("pinpoint");
@@ -69,7 +70,7 @@ public class Constants
         Controller primaryTranslationalLateral = null;
         Controller secondaryTranslationalLateral = null;
 
-        switch(robotType)
+        switch(Storage.robotType)
         {
             case THB:
                 primaryTranslationalForward = Controller.proportional(0.25567085900109343);

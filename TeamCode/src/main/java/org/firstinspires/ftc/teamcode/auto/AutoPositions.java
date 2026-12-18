@@ -6,6 +6,8 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 
+import org.firstinspires.ftc.teamcode.helpers.Storage;
+
 public class AutoPositions
 {
     // private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -85,31 +87,60 @@ public class AutoPositions
         corner2 = poseFactory.of(131,5,0);
         */
 
-
-        path1Start = poseFactory.of(36, 6.5, 180);
-        path1StartOPP = poseFactory.of(35, 133,180);
-        scoringShootingPosition = poseFactory.of(34, 12, 225);
-        cornerPickupPos3 = poseFactory.of(13, 7, 180);
-        point6 = poseFactory.of(36, 14, 90);
-        point7 = poseFactory.of(36, 123, 90);
-        //point9Shoot1 = poseFactory.of(82.0599, 10, 0);
-        //point9Shoot2 = poseFactory.of(82.0599, 10, 270);
-        point10 = poseFactory.of(59, 134, 270);
-        flowerPos1 = poseFactory.of(36, 38, 135);
-        flowerPos2 = poseFactory.of(20, 47, 180);
-        flowerPosOPP = poseFactory.of(41,126,180);
-        flowerPosOPP2 = poseFactory.of(49,120,90);
-        pickupFlowerOPP = poseFactory.of(49,124,90);
-        pickupFlower = poseFactory.of(20,48,180);
-        flowerPath1 = poseFactory.of(49,123,240);
-        flowerPath2 = poseFactory.of(19,60,240);
-        parkingPosition1 = poseFactory.of(35,13,270);
-        parkingPosition2 = poseFactory.of(17,94,270);
-        parkingPosition3 = poseFactory.of(50,111,225);
-        parkingPosition4 = poseFactory.of(15,121,180);
-        corner1 = poseFactory.of(24,136,180);
-        corner2 = poseFactory.of(13,136,180);
-
+        switch(Storage.robotType)
+        {
+            case THB:
+                path1Start = poseFactory.of(36, 6.5, 180);
+                path1StartOPP = poseFactory.of(35, 133, 180);
+                scoringShootingPosition = poseFactory.of(34, 12, 225);
+                cornerPickupPos3 = poseFactory.of(13, 7, 180);
+                point6 = poseFactory.of(36, 14, 90);
+                point7 = poseFactory.of(36, 123, 90);
+                //point9Shoot1 = poseFactory.of(82.0599, 10, 0);
+                //point9Shoot2 = poseFactory.of(82.0599, 10, 270);
+                point10 = poseFactory.of(59, 134, 270);
+                flowerPos1 = poseFactory.of(36, 38, 135);
+                flowerPos2 = poseFactory.of(20, 47, 180);
+                flowerPosOPP = poseFactory.of(41, 126, 180);
+                flowerPosOPP2 = poseFactory.of(49, 120, 90);
+                pickupFlowerOPP = poseFactory.of(49, 124, 90);
+                pickupFlower = poseFactory.of(20, 48, 180);
+                flowerPath1 = poseFactory.of(49, 123, 240);
+                flowerPath2 = poseFactory.of(19, 60, 240);
+                parkingPosition1 = poseFactory.of(35, 13, 270);
+                parkingPosition2 = poseFactory.of(17, 94, 270);
+                parkingPosition3 = poseFactory.of(50, 111, 225);
+                parkingPosition4 = poseFactory.of(15, 121, 180);
+                corner1 = poseFactory.of(24, 136, 180);
+                corner2 = poseFactory.of(13, 136, 180);
+                break;
+            case BIOBUZZ:
+            default:
+                path1Start = poseFactory.of(36, 6.5, 180);
+                path1StartOPP = poseFactory.of(35, 133, 180);
+                scoringShootingPosition = poseFactory.of(34, 12, 225);
+                cornerPickupPos3 = poseFactory.of(13, 7, 180);
+                point6 = poseFactory.of(36, 14, 90);
+                point7 = poseFactory.of(36, 123, 90);
+                //point9Shoot1 = poseFactory.of(82.0599, 10, 0);
+                //point9Shoot2 = poseFactory.of(82.0599, 10, 270);
+                point10 = poseFactory.of(59, 134, 270);
+                flowerPos1 = poseFactory.of(36, 38, 135);
+                flowerPos2 = poseFactory.of(20, 47, 180);
+                flowerPosOPP = poseFactory.of(41, 126, 180);
+                flowerPosOPP2 = poseFactory.of(49, 120, 90);
+                pickupFlowerOPP = poseFactory.of(49, 124, 90);
+                pickupFlower = poseFactory.of(20, 48, 180);
+                flowerPath1 = poseFactory.of(49, 123, 240);
+                flowerPath2 = poseFactory.of(19, 60, 240);
+                parkingPosition1 = poseFactory.of(35, 13, 270);
+                parkingPosition2 = poseFactory.of(17, 94, 270);
+                parkingPosition3 = poseFactory.of(50, 111, 225);
+                parkingPosition4 = poseFactory.of(15, 121, 180);
+                corner1 = poseFactory.of(24, 136, 180);
+                corner2 = poseFactory.of(13, 136, 180);
+                break;
+        }
 
 
         moveToCornerFromScoringLaunch = Paths.path(
@@ -168,5 +199,5 @@ public class AutoPositions
                 Paths.line(flowerPosOPP2,parkingPosition4).linear(flowerPosOPP2, parkingPosition4));
 
     }
-    }
+}
 

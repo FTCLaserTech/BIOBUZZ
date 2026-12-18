@@ -10,4 +10,7 @@ public class Storage
 
     public static Robot.TeamColor teamColor = Robot.TeamColor.BLUE;
 
+    public enum RobotType {THB, BIOBUZZ};
+    public static RobotType robotType = RobotType.THB;
+    //private static RobotType robotType = RobotType.BIOBUZZ;
 }
