@@ -16,43 +16,29 @@ public class FlowerFlipper
     {
         flowerFlipper1 = hardwareMap.get(Servo.class, "flowerFlipper1");
         flowerFlipper2 = hardwareMap.get(Servo.class, "flowerFlipper2");
-
+        flipperUP();
     }
 
-    public enum FlowerFlipperStates {NA, DOWN, UP};
-    FlowerFlipperStates currentflowerFlipperState = FlowerFlipperStates.NA;
-    public void setFlowerFlipper(FlowerFlipperStates flowerFlipperState)
-    {
-        switch (flowerFlipperState)
-        {
-            case DOWN:
-                if(flowerFlipperState != currentflowerFlipperState)
-                {
-                    flipperDown();
-                    currentflowerFlipperState = flowerFlipperState;
-                }
-                break;
-            case UP:
-                if(flowerFlipperState != currentflowerFlipperState)
-                {
-                    flipperUP();
-                    currentflowerFlipperState = flowerFlipperState;
-                }
-                break;
-            case NA:
-                break;
-        }
-    }
+    public enum FlowerFlipperState {NA, DOWN, UP};
+    FlowerFlipperState currentflowerFlipperState = FlowerFlipperState.NA;
 
-    private void flipperUP()
+    public void flipperUP()
     {
         flowerFlipper1.setPosition(0.0);
         flowerFlipper2.setPosition(1.0);
+        currentflowerFlipperState = FlowerFlipperState.UP;
     }
 
-    private void flipperDown()
+    public void flipperDown()
     {
         flowerFlipper1.setPosition(1.0);
         flowerFlipper2.setPosition(0.0);
+        currentflowerFlipperState = FlowerFlipperState.DOWN;
+
+    }
+
+    public FlowerFlipperState getCurrentflowerFlipperState()
+    {
+        return (currentflowerFlipperState);
     }
 }

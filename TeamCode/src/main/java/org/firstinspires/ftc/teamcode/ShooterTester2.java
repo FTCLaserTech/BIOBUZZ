@@ -63,12 +63,11 @@ public class ShooterTester2 extends OpMode
     @Override
     public void loop()
     {
-        if (gamepad2.dpadDownWasPressed())
+        if (gamepad2.yWasPressed())
         {
             robot.flowerDown();
         }
-
-        if(gamepad2.dpadUpWasPressed())
+        if(gamepad2.bWasPressed())
         {
             robot.flowerUP();
         }

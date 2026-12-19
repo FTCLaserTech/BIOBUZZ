@@ -12,15 +12,18 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.auto.AutoPositions;
 import org.firstinspires.ftc.teamcode.helpers.Storage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.robot.AutoAim;
 
 import java.util.EnumMap;
 import java.util.Map;
 
+@Disabled
 @Autonomous
 public class FirstShot_Partner1 extends OpMode
 {
@@ -29,10 +32,8 @@ public class FirstShot_Partner1 extends OpMode
     private CameraFunctions cameraFunctions;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private AutoPositions autoPositions;
-    private enum LeftRight
-    {LEFT, RIGHT}
+    private AutoAim autoAim;
 
-    private LeftRight startorientation = LeftRight.LEFT;
 
     @Override
     public void init()
@@ -45,6 +46,7 @@ public class FirstShot_Partner1 extends OpMode
         cameraFunctions = new CameraFunctions(hardwareMap);
         cameraFunctions.stopStreaming();
         autoPositions = new AutoPositions(poseFactory);
+        autoAim = new AutoAim();
     }
 
     @Override
@@ -78,6 +80,23 @@ public class FirstShot_Partner1 extends OpMode
             {
                 cameraFunctions.resumeStreaming();
             }
+        }
+
+        if (gamepad1.right_trigger > 0)
+        {
+            robot.ballsShoot();
+        }
+        else if (gamepad1.left_trigger > 0)
+        {
+            robot.ballsIntake();
+        }
+        else if (gamepad1.left_bumper)
+        {
+            robot.ballsOuttake();
+        }
+        else
+        {
+            robot.ballsStop();
         }
 
         telemetry.update();
@@ -149,13 +168,15 @@ public class FirstShot_Partner1 extends OpMode
 
 
         Command firstSequence = sequential(
+                waitMs(2500),
+                follow(follower, autoPositions.shootFlower),
                 instant(() -> robot.ballsShoot()),
                 waitMs(2000),
-                instant(() -> robot.ballsStop()),
+                instant(() -> robot.ballsIntake()),
                 follow(follower, autoPositions.moveToCornerFromScoringLaunch),
-                waitMs(1000),
-                follow(follower, autoPositions.moveFromCornerToScoring),
                 waitMs(2000),
+                instant(() -> robot.ballsStop()),
+                follow(follower, autoPositions.moveFromCornerToScoring),
                 checkhiveposition1
         );
 
@@ -185,6 +206,10 @@ public class FirstShot_Partner1 extends OpMode
         follower.update();
         Scheduler.execute();
 
+        double turretAngle = Math.toDegrees(autoAim.calcTurretPosition(follower, robot.getBallVelocity()));
+        robot.setTurretTargetPositionDegrees(turretAngle);
+        robot.updateTurret();
+
         //cameraFunctions.checkHivePosition(robot.teamColor);
         // add your other methods needed in the loop here
 
@@ -194,5 +219,12 @@ public class FirstShot_Partner1 extends OpMode
         telemetry.addData("Follower Mode", follower.mode());
 
         telemetry.update();
+    }
+
+    @Override
+    public void stop()
+    {
+        Storage.storedPose = follower.pose();
+        cameraFunctions.closeCamera();
     }
 }

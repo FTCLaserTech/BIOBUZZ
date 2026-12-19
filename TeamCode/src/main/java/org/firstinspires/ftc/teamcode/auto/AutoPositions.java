@@ -7,6 +7,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.helpers.Storage;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class AutoPositions
 {
@@ -117,20 +118,18 @@ public class AutoPositions
             case BIOBUZZ:
             default:
                 path1Start = poseFactory.of(36, 6.5, 180);
-                path1StartOPP = poseFactory.of(35, 133, 180);
+                path1StartOPP = poseFactory.of(35, 138, 180);
                 scoringShootingPosition = poseFactory.of(34, 12, 225);
                 cornerPickupPos3 = poseFactory.of(13, 7, 180);
                 point6 = poseFactory.of(36, 14, 90);
                 point7 = poseFactory.of(36, 123, 90);
-                //point9Shoot1 = poseFactory.of(82.0599, 10, 0);
-                //point9Shoot2 = poseFactory.of(82.0599, 10, 270);
                 point10 = poseFactory.of(59, 134, 270);
                 flowerPos1 = poseFactory.of(36, 38, 135);
-                flowerPos2 = poseFactory.of(20, 47, 180);
+                flowerPos2 = poseFactory.of(30, 50, 180);
                 flowerPosOPP = poseFactory.of(41, 126, 180);
-                flowerPosOPP2 = poseFactory.of(49, 120, 90);
-                pickupFlowerOPP = poseFactory.of(49, 124, 90);
-                pickupFlower = poseFactory.of(20, 48, 180);
+                flowerPosOPP2 = poseFactory.of(50, 120, 90);
+                pickupFlowerOPP = poseFactory.of(50, 127, 90);
+                pickupFlower = poseFactory.of(18, 50, 180);
                 flowerPath1 = poseFactory.of(49, 123, 240);
                 flowerPath2 = poseFactory.of(19, 60, 240);
                 parkingPosition1 = poseFactory.of(35, 13, 270);
@@ -144,7 +143,7 @@ public class AutoPositions
 
 
         moveToCornerFromScoringLaunch = Paths.path(
-                Paths.line(path1Start, cornerPickupPos3).linear(path1Start, cornerPickupPos3));
+                Paths.line(path1Start, cornerPickupPos3).linear(path1Start, cornerPickupPos3)).with(Constants.foresightConfig.maxPathSpeed.at(0.3));
         moveFromCornerToScoring = Paths.path(
                 Paths.line(cornerPickupPos3, scoringShootingPosition).linear(cornerPickupPos3, scoringShootingPosition)); // go back to shoot
         moveToFlower = Paths.path(

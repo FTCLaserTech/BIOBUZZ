@@ -1,99 +1,134 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.pedropathing.api.Paths;
-import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+
+import org.firstinspires.ftc.teamcode.auto.AutoPositions;
+import org.firstinspires.ftc.teamcode.helpers.Storage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.robot.AutoAim;
 
 @Autonomous
 public class CornerPark extends OpMode
 {
     private Follower follower;
+    private Robot robot;
+    private CameraFunctions cameraFunctions;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private enum LeftRight{LEFT,RIGHT}
-    private LeftRight startorientation = LeftRight.LEFT;
+    private AutoPositions autoPositions;
+    private AutoAim autoAim;
 
-    // Poses
-    private final Pose startPoseLeft = poseFactory.of(134, 16,180);
-    private final Pose scorePoseLeft = poseFactory.of(132, 20, 180);
-    private final Pose startPoseRight = poseFactory.of(134, 24,180);
-    private final Pose scorePoseRight = poseFactory.of(132, 20, 180);
+
+    private String command = "";
 
     @Override
     public void init()
     {
+        Storage.opMode = this;
         Scheduler.reset();
 
         follower = Constants.create(hardwareMap);
+        robot = new Robot(hardwareMap);
+        cameraFunctions = new CameraFunctions(hardwareMap);
+        cameraFunctions.stopStreaming();
+        autoPositions = new AutoPositions(poseFactory);
+        autoAim = new AutoAim();
+
     }
 
     @Override
     public void init_loop()
     {
-        if(gamepad2.leftBumperWasPressed())
+        // select the color
+        telemetry.addLine("X to switch color");
+        telemetry.addData("Color: ", robot.teamColor);
+        if(gamepad1.xWasPressed())
         {
-            if (startorientation == LeftRight.LEFT)
-            {
-                startorientation = LeftRight.RIGHT;
-            }
+            if(robot.teamColor == Robot.TeamColor.BLUE)
+                robot.teamColor = Robot.TeamColor.RED;
             else
-            {
-                startorientation = LeftRight.LEFT;
-            }
+                robot.teamColor = Robot.TeamColor.BLUE;
         }
-        telemetry.addData("Startposition (Left Bumper): ", startorientation);
-        telemetry.update();
-    }
 
-    @Override
-    public void start()
-    {
-        follower.setPose(startPoseLeft);
-        follower.update();        Path startToScore = null;
-        if(startorientation == LeftRight.LEFT)
+        // turn on/off streaming and check the hive position if on
+        if(cameraFunctions.isStreamingOn())
         {
-            follower.setPose(startPoseLeft);
-            follower.update();
-            startToScore = Paths.line(startPoseLeft, scorePoseLeft).linear(startPoseLeft, scorePoseLeft);
+            telemetry.addLine("Y to turn OFF streaming");
+            telemetry.addData("Hive Position: ", cameraFunctions.checkHivePosition(robot.teamColor));
+            if(gamepad1.yWasPressed())
+            {
+                cameraFunctions.stopStreaming();
+            }
         }
         else
         {
-            follower.setPose(startPoseRight);
-            follower.update();
-            startToScore = Paths.line(startPoseRight, scorePoseRight).linear(startPoseRight, scorePoseRight);
+            telemetry.addLine("Y to turn ON streaming");
+            if(gamepad1.yWasPressed())
+            {
+                cameraFunctions.resumeStreaming();
+            }
         }
 
-        Command park = sequential(
-                follow(follower, startToScore)
+        telemetry.update();
+    }
+
+
+    @Override
+    public void start()
+
+    {
+        cameraFunctions.resumeStreaming();
+
+        Command firstSequence = sequential(
+                follow(follower, autoPositions.park2)
         );
 
-        schedule(park);
-        //return startToScore;
+        follower.setPose(autoPositions.path1StartOPP);
+        follower.update();
+        //firstSequence.schedule();
+        schedule(firstSequence);
+
+        //robot.setLauncherTargetRPM(2500);
+
+
     }
+    //CameraFunctions.HivePosition hivePosition = CameraFunctions.HivePosition.NA;
 
     @Override
     public void loop()
     {
+        telemetry.addLine(command);
+        CameraFunctions.HivePosition hivePosition = cameraFunctions.checkHivePosition(robot.teamColor);
+        telemetry.addData("Hive Position: ", hivePosition);
+
+        // recalc and update the launcher speed each time through the loop
+        robot.updateLauncher();
+        telemetry.addData("Launcher Target Speed: ", robot.getLauncherTargetRPM());
+        telemetry.addData("Launcher Actual Speed: ", robot.getLauncherActualRPM());
+
         follower.update();
         Scheduler.execute();
+        double turretAngle = Math.toDegrees(autoAim.calcTurretPosition(follower, robot.getBallVelocity()));
+        robot.setTurretTargetPositionDegrees(turretAngle);
+        robot.updateTurret();
+
+        //cameraFunctions.checkHivePosition(robot.teamColor);
         // add your other methods needed in the loop here
 
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
         telemetry.addData("Follower Mode", follower.mode());
+
         telemetry.update();
     }
 }

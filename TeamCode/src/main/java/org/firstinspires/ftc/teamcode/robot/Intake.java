@@ -43,7 +43,7 @@ public class Intake
             case FORWARD_SLOW:
                 if(intakeState != currentIntakeState)
                 {
-                    intake.setPower(0.4);
+                    intake.setPower(0.8);
                     currentIntakeState = intakeState;
                 }
                 break;

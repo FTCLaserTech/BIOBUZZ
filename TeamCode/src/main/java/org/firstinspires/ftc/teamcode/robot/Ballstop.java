@@ -10,7 +10,7 @@ public class Ballstop
     public Ballstop(HardwareMap hardwareMap)
     {
         ballStop = hardwareMap.get(Servo.class, "flipFlop");
-
+        ballStopOn();
     }
 
     public enum BallStopStates {NA, RELEASEBALLS, STOPBALLS};

@@ -46,7 +46,7 @@ public class AutoAim
         return(shooterTargetVelocity);
     }
 
-    public double calcTurretPosition(Follower follower, Robot.TeamColor teamColor, double ballNormalVelocity)
+    public double calcTurretPosition(Follower follower, double ballNormalVelocity)
     {
         double robotPositionX = follower.pose().x();
         double robotPositionY = follower.pose().y();
@@ -58,11 +58,13 @@ public class AutoAim
 
         if (robotPositionY > 72)
         {
+            Storage.opMode.telemetry.addLine("hive audience");
             hiveXPosition = hiveAudience.x();
             hiveYPosition = hiveAudience.y();
         }
         else
         {
+            Storage.opMode.telemetry.addLine("hive scoring");
             hiveXPosition = hiveScoring.x();
             hiveYPosition = hiveScoring.y();
         }
@@ -79,7 +81,7 @@ public class AutoAim
         double turretVelCompOffset = calcTurretOffset(ballNormalVelocity,robotNormalVelocity,robotTangentVelocity);
         // calculate aim
         //double turretAngle = 0.0;
-        double turretAngle = robotHeading - hiveHeadingActual + turretVelCompOffset + Math.PI;
+        double turretAngle = robotHeading - hiveHeadingActual - turretVelCompOffset + Math.PI;
         //lastLauncherHeading = launcherHeading;
 
         if(turretAngle > Math.PI)
@@ -92,7 +94,6 @@ public class AutoAim
         }
         //robot.setTurretPosition(turretAngle);
 
-        Storage.opMode.telemetry.addData("hiveDistanceActual: ", hiveDistanceActual);
         Storage.opMode.telemetry.addData("robotNormalVelocity: ", robotNormalVelocity);
         Storage.opMode.telemetry.addData("robotTangentVelocity: ", robotTangentVelocity);
         Storage.opMode.telemetry.addData("coordinateTheta: ", Math.toDegrees(coordinateTheta));

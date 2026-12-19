@@ -6,6 +6,7 @@ import com.pedropathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.helpers.Storage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot.AutoAim;
+import org.firstinspires.ftc.teamcode.robot.FlowerFlipper;
 
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
@@ -27,7 +28,7 @@ public class BasicTeleOp extends OpMode
     private AutoAim autoAim;
 
     enum AutoManual {AUTO, MANUAL};
-    AutoManual autoManual = AutoManual.MANUAL;
+    AutoManual autoManual = AutoManual.AUTO;
 
     double stickForward;
     double stickSideways;
@@ -55,6 +56,9 @@ public class BasicTeleOp extends OpMode
         robot = new Robot(hardwareMap);
         cameraFunctions = new CameraFunctions(hardwareMap);
         autoAim = new AutoAim();
+
+        follower.setPose(Storage.storedPose);
+        follower.update();
 
         robot.teamColor = Storage.teamColor;
         /*
@@ -94,7 +98,7 @@ public class BasicTeleOp extends OpMode
         {
             telemetry.addLine("Y to turn OFF AprilTag check");
             telemetry.addData("Hive Position: ", cameraFunctions.checkHivePosition(robot.teamColor));
-            if(gamepad1.yWasPressed())
+            if(gamepad2.dpadUpWasPressed())
             {
                 cameraFunctions.stopStreaming();
             }
@@ -102,7 +106,7 @@ public class BasicTeleOp extends OpMode
         else
         {
             telemetry.addLine("Y to turn ON AprilTag check");
-            if(gamepad1.yWasPressed())
+            if(gamepad2.dpadDownWasPressed())
             {
                 cameraFunctions.resumeStreaming();
             }
@@ -176,7 +180,8 @@ public class BasicTeleOp extends OpMode
         /*
         Launcher
         */
-        if(autoManual == AutoManual.MANUAL)
+        //if(autoManual == AutoManual.MANUAL)
+        if(true)
         {
             if (gamepad1.dpadDownWasPressed())
             {
@@ -235,7 +240,7 @@ public class BasicTeleOp extends OpMode
         }
         else // auto turret
         {
-            turretAngle = Math.toDegrees(autoAim.calcTurretPosition(follower, robot.teamColor, robot.getBallVelocity()));
+            turretAngle = Math.toDegrees(autoAim.calcTurretPosition(follower, robot.getBallVelocity()));
             robot.setTurretTargetPositionDegrees(turretAngle);
         }
         robot.updateTurret();
@@ -244,14 +249,16 @@ public class BasicTeleOp extends OpMode
         Intake and Ballstop
         */
 
-        if (gamepad2.dpadUpWasPressed())
+        if (gamepad1.yWasPressed())
         {
-            robot.flowerUP();
-        }
-
-        if(gamepad2.dpadDownWasPressed())
-        {
-            robot.flowerDown();
+            if(robot.getFlowerFlipperState() == FlowerFlipper.FlowerFlipperState.UP)
+            {
+                robot.flowerDown();
+            }
+            else
+            {
+                robot.flowerUP();
+            }
         }
 
         if (gamepad1.right_trigger > 0)
@@ -275,20 +282,35 @@ public class BasicTeleOp extends OpMode
             speedMultiplier = 1.0;
         }
 
-        if(gamepad2.rightBumperWasPressed())
-        {
-            follower.setPose(new Pose(72.0, 72.0, Math.toRadians(0.0)));
-        }
         if(gamepad2.aWasPressed())
         {
-            //follower.setPose(new Pose(10.672,8.703,Math.toRadians(180.0)));
-            follower.setPose(new Pose(8.333,9.099,Math.toRadians(180.0)));
+            switch(Storage.robotType)
+            {
+                case THB:
+                    follower.setPose(new Pose(10.672,8.703,Math.toRadians(180.0)));
+                    break;
+                case BIOBUZZ:
+                    follower.setPose(new Pose(11.9,137.6,Math.toRadians(180.0)));
+                    break;
+            }
         }
         if(gamepad2.bWasPressed())
         {
-            //follower.setPose(new Pose(10.462,136.624,Math.toRadians(180.0)));
-            follower.setPose(new Pose(11.822,138.129,Math.toRadians(180.0)));
+            switch(Storage.robotType)
+            {
+                case THB:
+                    follower.setPose(new Pose(10.462, 136.624, Math.toRadians(180.0)));
+                    break;
+                case BIOBUZZ:
+                    follower.setPose(new Pose(10.4, 8.3, Math.toRadians(180.0)));
+                    break;
+            }
         }
+        if(gamepad2.rightBumperWasPressed())
+        {
+            follower.setPose(new Pose(72.0, 72.0, Math.toRadians(180.0)));
+        }
+        /*
         if(gamepad2.xWasPressed())
         {
             follower.setPose(new Pose(0.0,0.0,Math.toRadians(180.0)));
@@ -297,6 +319,7 @@ public class BasicTeleOp extends OpMode
         {
             follower.setPose(new Pose(0.0,144.0, Math.toRadians(180.0)));
         }
+        */
 
         //telemetry.addData("Launcher On: ", launcherOn);
 
@@ -312,6 +335,6 @@ public class BasicTeleOp extends OpMode
     @Override
     public void stop()
     {
-        ;
+        cameraFunctions.closeCamera();
     }
 }

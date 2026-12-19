@@ -92,16 +92,20 @@ public class Robot
 
     public void flowerUP()
     {
-        flowerFlipper.setFlowerFlipper(FlowerFlipper.FlowerFlipperStates.UP);
-        intake.setIntake(Intake.IntakeStates.FORWARD);
+        flowerFlipper.flipperUP();
+        //intake.setIntake(Intake.IntakeStates.FORWARD);
     }
 
     public void flowerDown()
     {
-        flowerFlipper.setFlowerFlipper(FlowerFlipper.FlowerFlipperStates.DOWN);
-        intake.setIntake(Intake.IntakeStates.REVERSE);
+        flowerFlipper.flipperDown();
+        //intake.setIntake(Intake.IntakeStates.REVERSE);
     }
 
+    public static FlowerFlipper.FlowerFlipperState getFlowerFlipperState()
+    {
+        return flowerFlipper.getCurrentflowerFlipperState();
+    }
 
     public double getLauncherTargetRPM()
     {

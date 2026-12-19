@@ -12,6 +12,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.auto.AutoPositions;
@@ -20,7 +21,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.EnumMap;
 import java.util.Map;
-
+@Disabled
 @Autonomous
 public class FirstShot_SoloCorner extends OpMode
 {
@@ -241,5 +242,12 @@ public class FirstShot_SoloCorner extends OpMode
         telemetry.addData("Follower Mode", follower.mode());
 
         telemetry.update();
+    }
+
+    @Override
+    public void stop()
+    {
+        Storage.storedPose = follower.pose();
+        cameraFunctions.closeCamera();
     }
 }
