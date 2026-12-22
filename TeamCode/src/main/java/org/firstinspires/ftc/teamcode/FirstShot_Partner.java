@@ -197,7 +197,7 @@ public class FirstShot_Partner extends OpMode
         );
 
         Command waitForOpponent = sequential(
-                waitMs(15000),
+                waitMs(10000),
                 checkhiveposition3
                 );
 

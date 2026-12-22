@@ -224,7 +224,7 @@ public class FirstShot_Solo extends OpMode
 
         Command firstSequence = sequential(
                 follow(follower, autoPositions.shootFlower),
-                waitMs(2500),
+                waitMs(3000),
                 instant(() -> robot.ballsShoot()),
                 waitMs(1000),
                 instant(() -> robot.ballsIntake()),
