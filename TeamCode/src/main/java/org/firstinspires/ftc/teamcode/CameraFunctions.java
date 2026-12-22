@@ -82,8 +82,8 @@ public class CameraFunctions
     private VisionPortal visionPortal;
     //private VisionPortal visionPortal2;
 
-    private int exposure, minExposure, maxExposure;
-    private int gain, minGain, maxGain;
+    private int exposure = 2;
+    private int gain = 56;
 
     private final Position cameraPosition = new Position(DistanceUnit.INCH,0.0,0.0,13.5,0);
     private final YawPitchRollAngles cameraOrientation = new YawPitchRollAngles(AngleUnit.DEGREES, 0.0, -25.0, 0.0, 0);
@@ -118,9 +118,6 @@ public class CameraFunctions
 
         resumeStreaming();
 
-        // Set Exposure and Gain.
-        exposure = 2;
-        gain = 56;
         ExposureControl exposureControl = visionPortal.getCameraControl(ExposureControl.class);
         exposureControl.setMode(ExposureControl.Mode.Manual);
         exposureControl.setExposure((long)exposure, TimeUnit.MILLISECONDS);

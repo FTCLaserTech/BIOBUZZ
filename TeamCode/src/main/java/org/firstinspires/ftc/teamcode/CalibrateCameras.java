@@ -115,6 +115,8 @@ public class CalibrateCameras extends LinearOpMode {
         gain2 = gain1;
         setManualExposure(exposure1, gain1);
 
+        Robot.TeamColor teamColor = Robot.TeamColor.RED;
+
         // Wait for the DS start button to be touched.
         telemetry.addData("DS preview on/off", "3 dots, Camera Stream");
         telemetry.addData(">", "Touch START to start OpMode");
@@ -129,9 +131,18 @@ public class CalibrateCameras extends LinearOpMode {
             telemetry.addData("Loop Time (ms): ", (currentTime-lastTime)*1000.0);
             lastTime = currentTime;
 
+            telemetry.addData("A to change teamColor: ", teamColor);
+            if(gamepad1.aWasPressed())
+            {
+                if(teamColor == Robot.TeamColor.BLUE)
+                    teamColor = Robot.TeamColor.RED;
+                else
+                    teamColor = Robot.TeamColor.BLUE;
+            }
+
             // Save CPU resources; can resume streaming when needed.
-            telemetry.addData("DpadDown", "to stop streaming");
-            telemetry.addData("DpadUp", "to start streaming");
+            telemetry.addLine("DpadDown to stop streaming");
+            telemetry.addLine("DpadUp to start streaming");
             if (gamepad1.dpad_down)
             {
                 visionPortal.stopStreaming();
@@ -142,6 +153,8 @@ public class CalibrateCameras extends LinearOpMode {
             }
 
             telemetry.addData("activeCamera", cameraModule);
+
+            /*
             telemetry.addData("X = Webcam 1", "B = Webcam 2");
             if (visionPortal.getCameraState() == CameraState.STREAMING)
             {
@@ -160,10 +173,11 @@ public class CalibrateCameras extends LinearOpMode {
                     setManualExposure(exposure2, gain2);
                 }
             }
+            */
 
             telemetry.addLine("Exposure: left bump/trig | Gain: right bump/trig");
-            telemetry.addData("Exposure1", "%d  (%d - %d) | Gain1 %d  (%d - %d)", exposure1, minExposure1, maxExposure1, gain1, minGain1, maxGain1);
-            telemetry.addData("Exposure2", "%d  (%d - %d) | Gain2 %d  (%d - %d)", exposure2, minExposure2, maxExposure2, gain2, minGain2, maxGain2);
+            telemetry.addData("Exposure", "%d  (%d - %d) | Gain1 %d  (%d - %d)", exposure1, minExposure1, maxExposure1, gain1, minGain1, maxGain1);
+            //telemetry.addData("Exposure2", "%d  (%d - %d) | Gain2 %d  (%d - %d)", exposure2, minExposure2, maxExposure2, gain2, minGain2, maxGain2);
 
             // look for clicks to change exposure
             if (gamepad1.leftBumperWasPressed())
