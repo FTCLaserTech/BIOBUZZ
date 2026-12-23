@@ -7,6 +7,7 @@ import org.firstinspires.ftc.teamcode.helpers.Storage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot.AutoAim;
 import org.firstinspires.ftc.teamcode.robot.FlowerFlipper;
+import org.firstinspires.ftc.teamcode.robot.Lights;
 
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
@@ -88,9 +89,16 @@ public class BasicTeleOp extends OpMode
         if(gamepad1.aWasPressed())
         {
             if(robot.teamColor == Robot.TeamColor.BLUE)
+            {
                 robot.teamColor = Robot.TeamColor.RED;
+                robot.setLights(Lights.LightColors.RED);
+            }
             else
+            {
                 robot.teamColor = Robot.TeamColor.BLUE;
+                robot.setLights(Lights.LightColors.BLUE);
+            }
+
         }
 
         // turn on/off streaming and check the hive position if on

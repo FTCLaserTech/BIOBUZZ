@@ -211,13 +211,13 @@ public class CameraFunctions
                 double roll = Math.abs(detection.ftcPose.roll);
                 if(tagName.matches("RED AUDIENCE"))
                 {
-                    if(roll <= 90.0){redHive -= 2;}
-                    else if(roll > 90.0){redHive += 2;}
+                    if(roll <= 90.0){redHive += 2;}
+                    else if(roll > 90.0){redHive -= 2;}
                 }
                 else if(tagName.matches("RED SCORING"))
                 {
-                    if(roll <= 90.0){redHive += 2;}
-                    else if(roll > 90.0){redHive -= 2;}
+                    if(roll <= 90.0){redHive -= 2;}
+                    else if(roll > 90.0){redHive += 2;}
                 }
                 else if(tagName.matches("BLUE AUDIENCE"))
                 {
