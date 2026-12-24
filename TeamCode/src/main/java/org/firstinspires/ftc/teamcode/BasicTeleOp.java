@@ -62,19 +62,10 @@ public class BasicTeleOp extends OpMode
         follower.update();
 
         robot.teamColor = Storage.teamColor;
-        /*
-        if (extras.teamColor == ExtraOpModeFunctions.TeamColor.RED)
-        {
-            extras.lights.setLightColor(ExtraOpModeFunctions.Lights.Light_Red);
-            extras.pattern = RevBlinkinLedDriver.BlinkinPattern.RED;
-            extras.blinkinLedDriver.setPattern(extras.pattern);        }
+        if(robot.teamColor == Robot.TeamColor.RED)
+            robot.setLights(Lights.LightColors.RED);
         else
-        {
-            extras.lights.setLightColor(ExtraOpModeFunctions.Lights.Light_Blue);
-            extras.pattern = RevBlinkinLedDriver.BlinkinPattern.BLUE;
-            extras.blinkinLedDriver.setPattern(extras.pattern);
-        }
-        */
+            robot.setLights(Lights.LightColors.BLUE);
     }
 
     /*
@@ -98,7 +89,6 @@ public class BasicTeleOp extends OpMode
                 robot.teamColor = Robot.TeamColor.BLUE;
                 robot.setLights(Lights.LightColors.BLUE);
             }
-
         }
 
         // turn on/off streaming and check the hive position if on

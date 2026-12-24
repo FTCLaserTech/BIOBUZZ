@@ -39,10 +39,8 @@ public class Robot
     public DigitalChannel beamBreak2b;
     public DigitalChannel beamBreak3a;
     public DigitalChannel beamBreak3b;
+    public Lights lights;
 
-    public static Lights lights;
-
-    //public SimpleFeedforward launcherController = new SimpleFeedforward(0.00042, 0.0, 0.0);
 
     public Robot(HardwareMap hardwareMap)
     {
@@ -54,7 +52,6 @@ public class Robot
         flowerFlipper = new FlowerFlipper(hardwareMap);
         turret = new Turret(hardwareMap);
         lights = new Lights(hardwareMap);
-
     }
 
 
@@ -138,9 +135,9 @@ public class Robot
         return(launcher.getBallVelocity());
     }
 
-    public void setLights (Lights.LightColors lightColors)
+    public void setLights(Lights.LightColors lightColor)
     {
-        lights.setLight(lightColors);
+        lights.setLight(lightColor);
     }
 
     public double adjustAngleForDriverPosition(double angle, RobotStartPosition robotStartPosition)
