@@ -66,19 +66,6 @@ public class BasicTeleOp extends OpMode
             robot.setLights(Lights.LightColors.RED);
         else
             robot.setLights(Lights.LightColors.BLUE);
-        /*
-        if (extras.teamColor == ExtraOpModeFunctions.TeamColor.RED)
-        {
-            extras.lights.setLightColor(ExtraOpModeFunctions.Lights.Light_Red);
-            extras.pattern = RevBlinkinLedDriver.BlinkinPattern.RED;
-            extras.blinkinLedDriver.setPattern(extras.pattern);        }
-        else
-        {
-            extras.lights.setLightColor(ExtraOpModeFunctions.Lights.Light_Blue);
-            extras.pattern = RevBlinkinLedDriver.BlinkinPattern.BLUE;
-            extras.blinkinLedDriver.setPattern(extras.pattern);
-        }
-        */
     }
 
     /*
