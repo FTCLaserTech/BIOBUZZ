@@ -43,7 +43,7 @@ import org.firstinspires.ftc.teamcode.helpers.Storage;
  * Use Android Studio to Copy this Class, and Paste it into your team's code folder with a new name.
  * Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list.
  */
-@TeleOp(name = "Calibrate Cameras", group = "Calibrate")
+@TeleOp(name = "Calibrate Cameras2", group = "Calibrate")
 //@Disabled
 public class CalibrateCameras2 extends OpMode
 {
