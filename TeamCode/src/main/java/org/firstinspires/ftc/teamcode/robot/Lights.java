@@ -10,8 +10,12 @@ public class Lights
 {
     GoBildaPrismDriver prism;
     private PrismAnimations prismAnimations;
-    PrismAnimations.Solid prismBlue = new PrismAnimations.Solid(Color.BLUE);
     PrismAnimations.Solid prismRed = new PrismAnimations.Solid(Color.RED);
+    PrismAnimations.Solid prismOrange = new PrismAnimations.Solid(Color.ORANGE);
+    PrismAnimations.Solid prismYellow = new PrismAnimations.Solid(Color.YELLOW);
+    PrismAnimations.Solid prismGreen = new PrismAnimations.Solid(Color.GREEN);
+    PrismAnimations.Solid prismBlue = new PrismAnimations.Solid(Color.BLUE);
+    PrismAnimations.Solid prismPurple = new PrismAnimations.Solid(Color.PURPLE);
 
     public Lights (HardwareMap hardwareMap)
     {
@@ -19,17 +23,29 @@ public class Lights
         prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, prismBlue);
 
     }
-    public enum LightColors {BLUE, RED};
+    public enum LightColors {RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE};
 
     public void setLight(LightColors lightColor)
     {
         switch (lightColor)
         {
+            case RED:
+                prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, prismRed);
+                break;
+            case ORANGE:
+                prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, prismOrange);
+                break;
+            case YELLOW:
+                prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, prismYellow);
+                break;
+            case GREEN:
+                prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, prismGreen);
+                break;
             case BLUE:
                 prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, prismBlue);
                 break;
-            case RED:
-                prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, prismRed);
+            case PURPLE:
+                prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, prismPurple);
                 break;
         }
 
