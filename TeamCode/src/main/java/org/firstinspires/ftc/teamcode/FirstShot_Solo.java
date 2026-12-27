@@ -1,27 +1,18 @@
 package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.instant;
-import static com.pedropathing.ivy.commands.Commands.match;
-import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.groups.Groups.parallel;
-import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.auto.AutoCommands;
 import org.firstinspires.ftc.teamcode.auto.AutoPositions;
 import org.firstinspires.ftc.teamcode.helpers.Storage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot.AutoAim;
-
-import java.util.EnumMap;
-import java.util.Map;
 
 @Autonomous
 public class FirstShot_Solo extends OpMode
@@ -110,139 +101,61 @@ public class FirstShot_Solo extends OpMode
 
      */
 
+    enum AutoStates
+    {START, UNDER_HIVE, STAY_SHOOT, STAY_SHOOT2, UNDER_HIVE2};
+    AutoStates currentState = AutoStates.START;
+    public void checkAutoState()
+    {
+        switch (currentState)
+        {
+            case START:
+                if(!follower.isBusy())
+                {
+                    CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(robot.teamColor);
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(Storage.teamColor, position,
+                            AutoCommands.shoot2_FirstSide(follower, robot),
+                            AutoCommands.underHive(follower, robot));
+                    if(upDown == AutoCommands.HiveUpDown.UP)
+                        currentState = AutoStates.STAY_SHOOT;
+                    else
+                        currentState = AutoStates.UNDER_HIVE;
+                }
+                break;
+            case UNDER_HIVE:
+                // there is no further action
+                break;
+            case STAY_SHOOT:
+                if(!follower.isBusy())
+                {
+                    CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(robot.teamColor);
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(Storage.teamColor, position,
+                            AutoCommands.shoot3_FirstSide(follower, robot),
+                            AutoCommands.underHive2(follower, robot));
+                    if(upDown == AutoCommands.HiveUpDown.UP)
+                        currentState = AutoStates.STAY_SHOOT2;
+                    else
+                        currentState = AutoStates.UNDER_HIVE2;
+                }
+                break;
+            case STAY_SHOOT2:
+                break;
+            case UNDER_HIVE2:
+                break;
+        }
+    }
+
+
     @Override
     public void start()
 
     {
         cameraFunctions.resumeStreaming();
 
-        Command scoringShoot2 = sequential(
-                follow(follower, autoPositions.shootFlower),
-                instant(() -> robot.ballsShoot()),
-                //extras.IntakeForward,
-                waitMs(1500),
-                instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.park1)
-                );
-
-        Command scoringShootOpposite = sequential(
-                instant(() -> robot.flowerDown()),
-                follow(follower, autoPositions.shootOnOppositeSide),
-                instant(() -> robot.ballsShoot()),
-                waitMs(1500),
-                //instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.OPPFlower),
-                //instant(() -> robot.ballsShoot()),
-                waitMs(1500),
-                instant(() -> robot.ballsStop()),
-                parallel(sequential(waitMs(100),instant(()-> robot.flowerUP())),
-                   follow(follower, autoPositions.park2))
-                );
-
-                EnumMap<CameraFunctions.HivePosition, Command> hiveCases2 = null;
-
-        switch (Storage.teamColor)
-        {
-            case BLUE:
-                hiveCases2 = new EnumMap<>(Map.of(
-                        CameraFunctions.HivePosition.NA, scoringShootOpposite,
-                        CameraFunctions.HivePosition.AUDIENCE, scoringShootOpposite,
-                        CameraFunctions.HivePosition.SCORING, scoringShoot2
-                ));
-                break;
-            case RED:
-                hiveCases2 = new EnumMap<>(Map.of(
-                        CameraFunctions.HivePosition.NA, scoringShoot2,
-                        CameraFunctions.HivePosition.AUDIENCE, scoringShoot2,
-                        CameraFunctions.HivePosition.SCORING, scoringShootOpposite
-                ));
-                break;
-
-        }
-        Command checkhiveposition2 = match(() -> cameraFunctions.checkHivePosition(robot.teamColor), hiveCases2);
-
-        Command stayshoot = sequential(
-                instant(() -> robot.ballsShoot()),
-                waitMs(1500),
-                instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.moveToFlower),
-                instant(() -> robot.flowerDown()),
-                follow(follower, autoPositions.flower),
-                instant(() -> robot.ballsIntake()),
-                waitMs(2500),
-                instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.backupFromFlower),
-                instant(() -> robot.flowerUP()),
-                checkhiveposition2
-                );
-
-        Command underHive = sequential(
-                follow(follower, autoPositions.reverseForUnderHive),
-                instant(() -> robot.flowerDown()),
-                follow(follower, autoPositions.shootOnOppositeSide),
-                instant(() -> robot.ballsShoot()),
-                waitMs(1500),
-                follow(follower, autoPositions.OPPFlower),
-                waitMs(2500),
-                follow(follower, autoPositions.backupFromOPPFlower),
-                instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.moveToFlowerFromOPP),
-                follow(follower, autoPositions.flower),
-                instant(() -> robot.ballsIntake()),
-                waitMs(2500),
-                instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.backupFromFlower),
-                instant(() -> robot.flowerUP()),
-                follow(follower, autoPositions.shootFlower),
-                instant(() -> robot.ballsShoot()),
-                waitMs(1500),
-                instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.park1)
-                );
-
-        EnumMap<CameraFunctions.HivePosition, Command> hiveCases1 = null;
-
-        switch (Storage.teamColor)
-        {
-            case BLUE:
-                hiveCases1 = new EnumMap<>(Map.of(
-                        CameraFunctions.HivePosition.NA, underHive,
-                        CameraFunctions.HivePosition.AUDIENCE, underHive,
-                        CameraFunctions.HivePosition.SCORING, stayshoot
-                ));
-                break;
-            case RED:
-                hiveCases1 = new EnumMap<>(Map.of(
-                        CameraFunctions.HivePosition.NA, stayshoot,
-                        CameraFunctions.HivePosition.AUDIENCE, stayshoot,
-                        CameraFunctions.HivePosition.SCORING, underHive
-                ));
-                break;
-        }
-        Command checkhiveposition1 = match(() -> cameraFunctions.checkHivePosition(robot.teamColor), hiveCases1);
-
-
-        Command firstSequence = sequential(
-                follow(follower, autoPositions.shootFlower),
-                waitMs(3000),
-                instant(() -> robot.ballsShoot()),
-                waitMs(1000),
-                instant(() -> robot.ballsIntake()),
-                follow(follower, autoPositions.moveToCornerFromScoringLaunch),
-                waitMs(1000),
-                instant(() -> robot.ballsStop()),
-                follow(follower, autoPositions.moveFromCornerToScoring),
-                checkhiveposition1
-        );
-
-
-        follower.setPose(autoPositions.path1Start);
+        follower.setPose(autoPositions.firstShotStart);
         follower.update();
-        //firstSequence.schedule();
-        schedule(firstSequence);
+        schedule(AutoCommands.firstSequenceScoring(follower, robot));
 
-        robot.setLauncherTargetRPM(2180);
-
+        robot.setLauncherTargetRPM(AutoCommands.launcherAutoSpeed);
 
     }
     //CameraFunctions.HivePosition hivePosition = CameraFunctions.HivePosition.NA;
@@ -260,6 +173,7 @@ public class FirstShot_Solo extends OpMode
 
         follower.update();
         Scheduler.execute();
+        checkAutoState();
 
         double turretAngle = Math.toDegrees(autoAim.calcTurretPosition(follower, robot.getBallVelocity()));
         robot.setTurretTargetPositionDegrees(turretAngle);

@@ -208,7 +208,7 @@ public class FirstShot_SoloCorner extends OpMode
         );
 
 
-        follower.setPose(autoPositions.path1Start);
+        follower.setPose(autoPositions.firstShotStart);
         follower.update();
         //firstSequence.schedule();
         schedule(firstSequence);

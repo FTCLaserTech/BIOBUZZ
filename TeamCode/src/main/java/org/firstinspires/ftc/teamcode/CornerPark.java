@@ -92,7 +92,7 @@ public class CornerPark extends OpMode
                 follow(follower, autoPositions.park2)
         );
 
-        follower.setPose(autoPositions.path1StartOPP);
+        follower.setPose(autoPositions.secondShotStart);
         follower.update();
         //firstSequence.schedule();
         schedule(firstSequence);

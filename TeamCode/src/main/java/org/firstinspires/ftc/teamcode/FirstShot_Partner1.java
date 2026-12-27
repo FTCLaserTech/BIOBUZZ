@@ -181,7 +181,7 @@ public class FirstShot_Partner1 extends OpMode
         );
 
 
-        follower.setPose(autoPositions.path1Start);
+        follower.setPose(autoPositions.firstShotStart);
         follower.update();
         //firstSequence.schedule();
         schedule(firstSequence);

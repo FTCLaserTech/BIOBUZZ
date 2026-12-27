@@ -13,8 +13,8 @@ public class AutoPositions
 {
     // private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    public final Pose path1Start;
-    public final Pose path1StartOPP;
+    public final Pose firstShotStart;
+    public final Pose secondShotStart;
     public final Pose scoringShootingPosition;
     public final Pose cornerPickupPos3;
     public final Pose point6;
@@ -40,59 +40,38 @@ public class AutoPositions
 
 
 
-    public final Path moveToCornerFromScoringLaunch;
-    public final Path moveFromCornerToScoring;
-    public final Path reverseForUnderHive; // turn around to reverse to the other side
-    public final Path shootOnOppositeSide; // Move to shooting zone on the other side
-    public final Path goToOppositeFlower;
-    public final Path shootFlower;
-    public final Path moveToFlower;
-    public final Path shootOnOppositeSide2;
-    public final Path park1;
-    public final Path park2;
-    public final Path waitToShoot;
-    public final Path moveFromOPPFlowerToOPPSide;
-    public final Path shootOPP;
-    public final Path moveToFlowerFromOPP;
-    public final Path shootOPPFlower;
-    public final Path goToCorner;
-    public final Path moveFromCornerToFlower;
-    public final Path movefromcornertoscoreOPP;
-    public final Path OPPFlower;
-    public final Path flower;
-    public final Path backupFromOPPFlower;
-    public final Path backupFromFlower;
+    public static Path moveToCornerFromScoringLaunch;
+    public static Path moveFromCornerToScoring;
+    public static Path reverseForUnderHive; // turn around to reverse to the other side
+    public static Path shootOnOppositeSide; // Move to shooting zone on the other side
+    public static Path goToOppositeFlower;
+    public static Path shootFlower;
+    public static Path moveToFlower;
+    public static Path shootOnOppositeSide2;
+    public static Path park1;
+    public static Path park2;
+    public static Path waitToShoot;
+    public static Path moveFromOPPFlowerToOPPSide;
+    public static Path shootOPP;
+    public static Path moveToFlowerFromOPP;
+    public static Path shootOPPFlower;
+    public static Path goToCorner;
+    public static Path moveFromCornerToFlower;
+    public static Path movefromcornertoscoreOPP;
+    public static Path OPPFlower;
+    public static Path flower;
+    public static Path backupFromOPPFlower;
+    public static Path backupFromFlower;
 
 
 
     public AutoPositions(PoseFactory poseFactory)
     {
-        /*
-        path1Start = poseFactory.of(108, 137.5, 0);
-        path1StartOPP = poseFactory.of(109, 10,0);
-        path1StartOPP = poseFactory.of(109, 11,0);
-        scoringShootingPosition = poseFactory.of(110, 134, 45);
-        cornerPickupPos3 = poseFactory.of(131, 137, 0);
-        point6 = poseFactory.of(108, 130, 270);
-        point7 = poseFactory.of(108, 21, 270);
-        point10 = poseFactory.of(85, 10, 90);
-        flowerPos1 = poseFactory.of(108, 106, 315);
-        flowerPos2 = poseFactory.of(124, 95, 0);
-        flowerPosOPP = poseFactory.of(103,18,0);
-        flowerPosOPP2 = poseFactory.of(95,20,270);
-        parkingPosition1 = poseFactory.of(109,131,90);
-        parkingPosition2 = poseFactory.of(127,50,90);
-        parkingPosition3 = poseFactory.of(94,33,45);
-        parkingPosition4 = poseFactory.of(129,23,0);
-        corner1 = poseFactory.of(120,5,0);
-        corner2 = poseFactory.of(131,5,0);
-        */
-
         switch(Storage.robotType)
         {
             case THB:
-                path1Start = poseFactory.of(36, 6.5, 180);
-                path1StartOPP = poseFactory.of(35, 133, 180);
+                firstShotStart = poseFactory.of(36, 6.5, 180);
+                secondShotStart = poseFactory.of(35, 133, 180);
                 scoringShootingPosition = poseFactory.of(34, 12, 225);
                 cornerPickupPos3 = poseFactory.of(13, 7, 180);
                 point6 = poseFactory.of(36, 14, 90);
@@ -117,8 +96,8 @@ public class AutoPositions
                 break;
             case BIOBUZZ:
             default:
-                path1Start = poseFactory.of(36, 6.5, 180);
-                path1StartOPP = poseFactory.of(35, 138, 180);
+                firstShotStart = poseFactory.of(36, 6.5, 180);
+                secondShotStart = poseFactory.of(35, 138, 180);
                 scoringShootingPosition = poseFactory.of(34, 12, 225);
                 cornerPickupPos3 = poseFactory.of(13, 7, 180);
                 point6 = poseFactory.of(36, 14, 90);
@@ -143,11 +122,11 @@ public class AutoPositions
 
 
         moveToCornerFromScoringLaunch = Paths.path(
-                Paths.line(path1Start, cornerPickupPos3).linear(path1Start, cornerPickupPos3)).with(Constants.foresightConfig.maxPathSpeed.at(0.3));
+                Paths.line(firstShotStart, cornerPickupPos3).linear(firstShotStart, cornerPickupPos3)).with(Constants.foresightConfig.maxPathSpeed.at(0.3));
         moveFromCornerToScoring = Paths.path(
                 Paths.line(cornerPickupPos3, scoringShootingPosition).linear(cornerPickupPos3, scoringShootingPosition)); // go back to shoot
         moveToFlower = Paths.path(
-                Paths.curve(path1Start, flowerPos1, flowerPos2).linear(path1Start, flowerPos2));
+                Paths.curve(firstShotStart, flowerPos1, flowerPos2).linear(firstShotStart, flowerPos2));
         reverseForUnderHive = Paths.line(scoringShootingPosition, point6).linear(scoringShootingPosition, point6); // turn around to reverse to the other side
         shootOnOppositeSide = Paths.curve(point6, point7,flowerPosOPP2).linear(point6, flowerPosOPP2); // Move to shooting zone on the other side
         goToOppositeFlower = Paths.path(
@@ -155,7 +134,7 @@ public class AutoPositions
         shootFlower = Paths.line(flowerPos2, scoringShootingPosition).linear(flowerPos2, scoringShootingPosition); // turn back to shoot pollen from the flower
         shootOnOppositeSide2 = Paths.line(flowerPos2, point10).linear(flowerPos2, point10); // turn back to shoot pollen from the flower
         waitToShoot = Paths.path(
-                Paths.curve(path1StartOPP, flowerPosOPP, flowerPosOPP2).linear(path1StartOPP, flowerPosOPP2));
+                Paths.curve(secondShotStart, flowerPosOPP, flowerPosOPP2).linear(secondShotStart, flowerPosOPP2));
         moveFromOPPFlowerToOPPSide = Paths.path(
                 Paths.line(flowerPosOPP2, point7).linear(flowerPosOPP2, point7),          // turn to flower to pick up
                 Paths.line( point7, point6).linear(point7, point6));// turn to flower to pick up
