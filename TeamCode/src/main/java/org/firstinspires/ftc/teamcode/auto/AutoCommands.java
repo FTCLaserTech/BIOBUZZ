@@ -225,4 +225,11 @@ public class AutoCommands
         return(command);
     }
 
+    public static Command parkCorner(Follower follower, Robot robot)
+    {
+        Command command = sequential(
+                follow(follower, AutoPositions.parkCorner)
+        );
+        return(command);
+    }
 }

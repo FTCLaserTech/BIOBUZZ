@@ -15,6 +15,7 @@ public class AutoPositions
 
     public final Pose firstShotStart;
     public final Pose secondShotStart;
+    public final Pose cornerParkStart;
     public final Pose scoringShootingPosition;
     public final Pose cornerPickupPos3;
     public final Pose point6;
@@ -50,6 +51,7 @@ public class AutoPositions
     public static Path shootOnOppositeSide2;
     public static Path park1;
     public static Path park2;
+    public static Path parkCorner;
     public static Path waitToShoot;
     public static Path moveFromOPPFlowerToOPPSide;
     public static Path shootOPP;
@@ -72,6 +74,7 @@ public class AutoPositions
             case THB:
                 firstShotStart = poseFactory.of(36, 6.5, 180);
                 secondShotStart = poseFactory.of(35, 133, 180);
+                cornerParkStart = poseFactory.of(35, 133, 180);
                 scoringShootingPosition = poseFactory.of(34, 12, 225);
                 cornerPickupPos3 = poseFactory.of(13, 7, 180);
                 point6 = poseFactory.of(36, 14, 90);
@@ -98,6 +101,7 @@ public class AutoPositions
             default:
                 firstShotStart = poseFactory.of(36, 6.5, 180);
                 secondShotStart = poseFactory.of(35, 138, 180);
+                cornerParkStart = poseFactory.of(35, 133, 180);
                 scoringShootingPosition = poseFactory.of(34, 12, 225);
                 cornerPickupPos3 = poseFactory.of(13, 7, 180);
                 point6 = poseFactory.of(36, 14, 90);
@@ -176,6 +180,8 @@ public class AutoPositions
         park2 = Paths.path(
                 Paths.line(flowerPosOPP2,parkingPosition4).linear(flowerPosOPP2, parkingPosition4));
 
+        parkCorner = Paths.path(
+                Paths.line(cornerParkStart,parkingPosition4).linear(cornerParkStart, parkingPosition4));
     }
 }
 
