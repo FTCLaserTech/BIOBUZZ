@@ -13,7 +13,7 @@ public class FirstShot_Partner extends BasicAuto
 {
 
     enum AutoStates {INIT, START, WAIT_FOR_PARTNER, SHOOT2, WAIT_FOR_PARTNER2, SHOOT3, PARK};
-    AutoStates currentState = AutoStates.START;
+    AutoStates currentState = AutoStates.INIT;
     @Override
     public void checkAutoState()
     {
@@ -33,9 +33,9 @@ public class FirstShot_Partner extends BasicAuto
                             AutoCommands.shoot2_FirstSide(follower, robot),
                             AutoCommands.waitForPartnerFirstShot(cameraFunctions, Storage.teamColor, 15000));
                     if(upDown == AutoCommands.HiveUpDown.UP)
-                        currentState = AutoStates.WAIT_FOR_PARTNER;
-                    else
                         currentState = AutoStates.SHOOT2;
+                    else
+                        currentState = AutoStates.WAIT_FOR_PARTNER;
                 }
                 break;
             case WAIT_FOR_PARTNER:
