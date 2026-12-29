@@ -15,5 +15,5 @@ public class Storage
 
     public enum RobotType {THB, BIOBUZZ};
     //public static RobotType robotType = RobotType.THB;
-    public static RobotType robotType = RobotType.BIOBUZZ;
+    public static RobotType robotType = RobotType.THB;
 }

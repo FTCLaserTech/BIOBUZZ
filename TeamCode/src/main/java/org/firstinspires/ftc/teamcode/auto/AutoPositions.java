@@ -27,8 +27,8 @@ public class AutoPositions
     public final Pose flowerPos2;
     public final Pose parkingPosition1;
     public final Pose parkingPosition2;
-    public final Pose parkingPosition3;
-    public final Pose parkingPosition4;
+    public final Pose parkingPositionOPP1;
+    public final Pose parkingPositionOPP2;
     public final Pose flowerPosOPP;
     public final Pose flowerPosOPP2;
     public final Pose corner1;
@@ -74,7 +74,7 @@ public class AutoPositions
             case THB:
                 firstShotStart = poseFactory.of(36, 6.5, 180);
                 secondShotStart = poseFactory.of(35, 133, 180);
-                cornerParkStart = poseFactory.of(35, 133, 180);
+                cornerParkStart = poseFactory.of(12, 134, 90);
                 scoringShootingPosition = poseFactory.of(34, 12, 225);
                 cornerPickupPos3 = poseFactory.of(13, 7, 180);
                 point6 = poseFactory.of(36, 14, 90);
@@ -92,8 +92,8 @@ public class AutoPositions
                 flowerPath2 = poseFactory.of(19, 60, 240);
                 parkingPosition1 = poseFactory.of(35, 13, 270);
                 parkingPosition2 = poseFactory.of(17, 94, 270);
-                parkingPosition3 = poseFactory.of(50, 111, 225);
-                parkingPosition4 = poseFactory.of(15, 121, 180);
+                parkingPositionOPP1 = poseFactory.of(50, 111, 225);
+                parkingPositionOPP2 = poseFactory.of(12, 120, 90);
                 corner1 = poseFactory.of(24, 136, 180);
                 corner2 = poseFactory.of(13, 136, 180);
                 break;
@@ -101,7 +101,7 @@ public class AutoPositions
             default:
                 firstShotStart = poseFactory.of(36, 6.5, 180);
                 secondShotStart = poseFactory.of(35, 138, 180);
-                cornerParkStart = poseFactory.of(35, 133, 180);
+                cornerParkStart = poseFactory.of(12, 134, 90);
                 scoringShootingPosition = poseFactory.of(34, 12, 225);
                 cornerPickupPos3 = poseFactory.of(13, 7, 180);
                 point6 = poseFactory.of(36, 14, 90);
@@ -117,8 +117,8 @@ public class AutoPositions
                 flowerPath2 = poseFactory.of(19, 60, 240);
                 parkingPosition1 = poseFactory.of(35, 13, 270);
                 parkingPosition2 = poseFactory.of(17, 94, 270);
-                parkingPosition3 = poseFactory.of(50, 111, 225);
-                parkingPosition4 = poseFactory.of(15, 121, 180);
+                parkingPositionOPP1 = poseFactory.of(50, 111, 225);
+                parkingPositionOPP2 = poseFactory.of(12, 120, 90);
                 corner1 = poseFactory.of(24, 136, 180);
                 corner2 = poseFactory.of(13, 136, 180);
                 break;
@@ -178,10 +178,10 @@ public class AutoPositions
                 Paths.line(parkingPosition1, parkingPosition2).linear(parkingPosition1, parkingPosition2));
 
         park2 = Paths.path(
-                Paths.line(flowerPosOPP2,parkingPosition4).linear(flowerPosOPP2, parkingPosition4));
+                Paths.line(flowerPosOPP2, parkingPositionOPP2).linear(flowerPosOPP2, parkingPositionOPP2));
 
         parkCorner = Paths.path(
-                Paths.line(cornerParkStart,parkingPosition4).linear(cornerParkStart, parkingPosition4));
+                Paths.line(cornerParkStart, parkingPositionOPP2).linear(cornerParkStart, parkingPositionOPP2));
     }
 }
 

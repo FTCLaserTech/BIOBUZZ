@@ -78,10 +78,19 @@ public class AutoCommands
         CameraFunctions.HivePosition hivePosition = CameraFunctions.HivePosition.SCORING;
         if(teamColor == Robot.TeamColor.BLUE)
             hivePosition = CameraFunctions.HivePosition.AUDIENCE;
-        Command command = race(
+        Command command = sequential(race(
                 //waitMs(10000),
                 waitMs(waitTimeMs),
                 waitForHivePosition(cameraFunctions, teamColor, hivePosition)
+        ), waitMs(5000));
+        return(command);
+    }
+
+    public static Command setUpandWaitForPartnerSecondShot(Follower follower, Robot robot, CameraFunctions cameraFunctions, Robot.TeamColor teamColor, double waitTimeMs)
+    {
+        Command command = sequential(
+                follow(follower, AutoPositions.waitToShoot),
+                waitForPartnerSecondShot(cameraFunctions, teamColor, waitTimeMs)
         );
         return(command);
     }
@@ -220,7 +229,7 @@ public class AutoCommands
     public static Command parkS2Flower(Follower follower, Robot robot)
     {
         Command command = sequential(
-                follow(follower, AutoPositions.park1)
+                follow(follower, AutoPositions.park2)
         );
         return(command);
     }
