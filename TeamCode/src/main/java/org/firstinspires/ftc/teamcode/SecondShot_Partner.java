@@ -38,9 +38,7 @@ public class SecondShot_Partner extends BasicAuto
                     Command upCommand = AutoCommands.shoot_SecondSide(follower, robot);
                     Command downCommand = AutoCommands.parkS2Flower(follower, robot);
                     CameraFunctions.HivePosition actualHiveosition = cameraFunctions.checkHivePosition(Storage.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.SECONDTILT, actualHiveosition,
-                            upCommand,
-                            downCommand);
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.SECONDTILT, actualHiveosition, upCommand, downCommand);
                     if(upDown == AutoCommands.HiveUpDown.UP)
                     {
                         currentState = AutoStates.SHOOT;

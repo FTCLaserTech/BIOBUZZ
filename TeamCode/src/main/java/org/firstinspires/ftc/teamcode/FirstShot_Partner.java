@@ -34,9 +34,7 @@ public class FirstShot_Partner extends BasicAuto
                     Command upCommand = AutoCommands.shoot2_FirstSide(follower, robot);
                     Command downCommand = AutoCommands.waitForPartnerFirstShot(cameraFunctions, Storage.teamColor, 15000);
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(Storage.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
-                            upCommand,
-                            downCommand);
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position, upCommand, downCommand);
                     if (upDown == AutoCommands.HiveUpDown.UP)
                     {
                         currentState = AutoStates.SHOOT2;
@@ -55,9 +53,7 @@ public class FirstShot_Partner extends BasicAuto
                     Command upCommand = AutoCommands.shoot2_FirstSide(follower, robot);
                     Command downCommand = AutoCommands.parkS1Shoot(follower, robot);
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(Storage.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
-                            upCommand,
-                            downCommand);
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position, upCommand, downCommand);
                     if(upDown == AutoCommands.HiveUpDown.UP)
                     {
                         currentState = AutoStates.SHOOT2;
@@ -76,9 +72,7 @@ public class FirstShot_Partner extends BasicAuto
                     Command upCommand = AutoCommands.shoot3_FirstSide(follower, robot);
                     Command downCommand = AutoCommands.parkS1Shoot(follower, robot);
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(Storage.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
-                            upCommand,
-                            downCommand);
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position, upCommand, downCommand);
                     if(upDown == AutoCommands.HiveUpDown.UP)
                     {
                         currentState = AutoStates.SHOOT3;

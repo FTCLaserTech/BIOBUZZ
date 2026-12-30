@@ -39,9 +39,7 @@ public class FirstShot_Solo extends BasicAuto
                     Command upCommand = AutoCommands.shoot2_FirstSide(follower, robot);
                     Command downCommand = AutoCommands.underHive(follower, robot);
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(Storage.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
-                            upCommand,
-                            downCommand);
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position, upCommand, downCommand);
                     if(upDown == AutoCommands.HiveUpDown.UP)
                     {
                         currentState = AutoStates.STAY_SHOOT;
@@ -63,9 +61,7 @@ public class FirstShot_Solo extends BasicAuto
                     Command upCommand = AutoCommands.shoot3_FirstSide(follower, robot);
                     Command downCommand = AutoCommands.underHive2(follower, robot);
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(Storage.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
-                            upCommand,
-                            downCommand);
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position, upCommand, downCommand);
                     if(upDown == AutoCommands.HiveUpDown.UP)
                     {
                         currentState = AutoStates.STAY_SHOOT2;
