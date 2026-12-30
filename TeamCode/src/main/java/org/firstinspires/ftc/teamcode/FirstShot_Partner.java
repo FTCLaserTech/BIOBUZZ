@@ -29,7 +29,7 @@ public class FirstShot_Partner extends BasicAuto
                 if(!follower.isBusy())
                 {
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(Storage.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(Storage.teamColor, position,
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
                             AutoCommands.shoot2_FirstSide(follower, robot),
                             AutoCommands.waitForPartnerFirstShot(cameraFunctions, Storage.teamColor, 15000));
                     if(upDown == AutoCommands.HiveUpDown.UP)
@@ -42,7 +42,7 @@ public class FirstShot_Partner extends BasicAuto
                 if(!follower.isBusy())
                 {
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(Storage.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(Storage.teamColor, position,
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
                             AutoCommands.shoot2_FirstSide(follower, robot),
                             AutoCommands.parkS1Shoot(follower, robot));
                     if(upDown == AutoCommands.HiveUpDown.UP)
@@ -55,7 +55,7 @@ public class FirstShot_Partner extends BasicAuto
                 if(!follower.isBusy())
                 {
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(Storage.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(Storage.teamColor, position,
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
                             AutoCommands.shoot3_FirstSide(follower, robot),
                             AutoCommands.parkS1Shoot(follower, robot));
                     if(upDown == AutoCommands.HiveUpDown.UP)
@@ -68,7 +68,7 @@ public class FirstShot_Partner extends BasicAuto
                 if(!follower.isBusy())
                 {
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(Storage.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(Storage.teamColor, position,
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
                             AutoCommands.shoot3_FirstSide(follower, robot),
                             AutoCommands.parkS1Shoot(follower, robot));
                     if(upDown == AutoCommands.HiveUpDown.UP)

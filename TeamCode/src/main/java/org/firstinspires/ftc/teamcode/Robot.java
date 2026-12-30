@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.robot.Intake;
 import org.firstinspires.ftc.teamcode.robot.Launcher;
 import org.firstinspires.ftc.teamcode.robot.Lights;
 import org.firstinspires.ftc.teamcode.robot.Turret;
+import org.firstinspires.ftc.teamcode.robot.vision.LimelightVision;
 
 //import dev.nextftc.control.feedforward.SimpleFeedforward;
 //import dev.nextftc.control.feedback.PIDController;
@@ -33,6 +34,7 @@ public class Robot
     private static Ballstop ballStop;
     private static FlowerFlipper flowerFlipper;
     private static Turret turret;
+    public static LimelightVision vision;
     public DigitalChannel beamBreak1a;
     public DigitalChannel beamBreak1b;
     public DigitalChannel beamBreak2a;
@@ -51,6 +53,7 @@ public class Robot
         ballStop = new Ballstop(hardwareMap);
         flowerFlipper = new FlowerFlipper(hardwareMap);
         turret = new Turret(hardwareMap);
+        vision = new LimelightVision(hardwareMap);
         lights = new Lights(hardwareMap);
     }
 

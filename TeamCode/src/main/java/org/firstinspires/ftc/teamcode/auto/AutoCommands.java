@@ -18,12 +18,14 @@ import org.firstinspires.ftc.teamcode.helpers.Storage;
 public class AutoCommands
 {
     public static double launcherAutoSpeed = 2180;
+    public enum HiveSide {FIRSTTILT, SECONDTILT};
     public enum HiveUpDown {UP, DOWN};
-    public static HiveUpDown nextCommand(Robot.TeamColor teamColor, CameraFunctions.HivePosition position, Command hiveUp, Command hiveDown)
+    public static HiveUpDown nextCommand(HiveSide hiveSide, CameraFunctions.HivePosition actualHivePosition, Command hiveUp, Command hiveDown)
     {
         if(Storage.teamColor == Robot.TeamColor.BLUE)
         {
-            if (position == CameraFunctions.HivePosition.SCORING)
+            CameraFunctions.HivePosition desiredHivePosition = (hiveSide == HiveSide.FIRSTTILT) ? CameraFunctions.HivePosition.SCORING : CameraFunctions.HivePosition.AUDIENCE;
+            if (actualHivePosition == desiredHivePosition)
             {
                 schedule(hiveUp);
                 return(HiveUpDown.UP);
@@ -36,7 +38,8 @@ public class AutoCommands
         }
         else
         {
-            if (position == CameraFunctions.HivePosition.AUDIENCE)
+            CameraFunctions.HivePosition desiredHivePosition = (hiveSide == HiveSide.FIRSTTILT) ? CameraFunctions.HivePosition.AUDIENCE : CameraFunctions.HivePosition.SCORING;
+            if (actualHivePosition == desiredHivePosition)
             {
                 schedule(hiveUp);
                 return(HiveUpDown.UP);
@@ -78,11 +81,11 @@ public class AutoCommands
         CameraFunctions.HivePosition hivePosition = CameraFunctions.HivePosition.SCORING;
         if(teamColor == Robot.TeamColor.BLUE)
             hivePosition = CameraFunctions.HivePosition.AUDIENCE;
-        Command command = sequential(race(
+        Command command = race(
                 //waitMs(10000),
                 waitMs(waitTimeMs),
                 waitForHivePosition(cameraFunctions, teamColor, hivePosition)
-        ), waitMs(5000));
+        );
         return(command);
     }
 
@@ -147,15 +150,15 @@ public class AutoCommands
     public static Command shoot_SecondSide(Follower follower, Robot robot)
     {
         Command command = sequential(
-                waitMs(2000),
+                //waitMs(2000),
                 instant(() -> robot.ballsShoot()),
-                waitMs(2000),
+                waitMs(1500),
                 instant(() -> robot.ballsStop()),
-                instant(() -> robot.flowerDown()),
+                //instant(() -> robot.flowerDown()),
                 waitMs(500),
                 follow(follower, AutoPositions.OPPFlower),
                 instant(() -> robot.ballsShoot()),
-                waitMs(3000),
+                waitMs(2500),
                 instant(() -> robot.ballsStop()),
                 follow(follower, AutoPositions.backupFromOPPFlower),
                 instant(() -> robot.flowerUP()),

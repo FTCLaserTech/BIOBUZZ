@@ -112,7 +112,7 @@ public class FirstShot_Solo extends OpMode
                 if(!follower.isBusy())
                 {
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(robot.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(Storage.teamColor, position,
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
                             AutoCommands.shoot2_FirstSide(follower, robot),
                             AutoCommands.underHive(follower, robot));
                     if(upDown == AutoCommands.HiveUpDown.UP)
@@ -128,7 +128,7 @@ public class FirstShot_Solo extends OpMode
                 if(!follower.isBusy())
                 {
                     CameraFunctions.HivePosition position = cameraFunctions.checkHivePosition(robot.teamColor);
-                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(Storage.teamColor, position,
+                    AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.FIRSTTILT, position,
                             AutoCommands.shoot3_FirstSide(follower, robot),
                             AutoCommands.underHive2(follower, robot));
                     if(upDown == AutoCommands.HiveUpDown.UP)
