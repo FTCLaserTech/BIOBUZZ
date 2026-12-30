@@ -25,7 +25,7 @@ public class Robot
 
     public enum RobotStartPosition {STRAIGHT, LEFT, RIGHT};
     public enum TeamColor{RED,BLUE};
-    public static TeamColor teamColor = TeamColor.BLUE;
+    private static TeamColor teamColor = TeamColor.BLUE;
 
     public static final double PI = 3.14159265;
 

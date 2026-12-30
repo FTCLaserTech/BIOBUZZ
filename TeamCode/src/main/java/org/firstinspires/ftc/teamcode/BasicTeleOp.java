@@ -61,8 +61,8 @@ public class BasicTeleOp extends OpMode
         follower.setPose(Storage.storedPose);
         follower.update();
 
-        robot.teamColor = Storage.teamColor;
-        if(robot.teamColor == Robot.TeamColor.RED)
+        //Storage.teamColor = Storage.teamColor;
+        if(Storage.teamColor == Robot.TeamColor.RED)
             robot.setLights(Lights.LightColors.RED);
         else
             robot.setLights(Lights.LightColors.BLUE);
@@ -76,17 +76,17 @@ public class BasicTeleOp extends OpMode
     {
         // select the color
         telemetry.addLine("X to switch color");
-        telemetry.addData("Color: ", robot.teamColor);
+        telemetry.addData("Color: ", Storage.teamColor);
         if(gamepad1.aWasPressed())
         {
-            if(robot.teamColor == Robot.TeamColor.BLUE)
+            if(Storage.teamColor == Robot.TeamColor.BLUE)
             {
-                robot.teamColor = Robot.TeamColor.RED;
+                Storage.teamColor = Robot.TeamColor.RED;
                 robot.setLights(Lights.LightColors.RED);
             }
             else
             {
-                robot.teamColor = Robot.TeamColor.BLUE;
+                Storage.teamColor = Robot.TeamColor.BLUE;
                 robot.setLights(Lights.LightColors.BLUE);
             }
         }
@@ -95,7 +95,7 @@ public class BasicTeleOp extends OpMode
         if(cameraFunctions.isStreamingOn())
         {
             telemetry.addLine("Y to turn OFF AprilTag check");
-            telemetry.addData("Hive Position: ", cameraFunctions.checkHivePosition(robot.teamColor));
+            telemetry.addData("Hive Position: ", cameraFunctions.checkHivePosition(Storage.teamColor));
             if(gamepad2.dpadUpWasPressed())
             {
                 cameraFunctions.stopStreaming();
@@ -139,7 +139,7 @@ public class BasicTeleOp extends OpMode
     @Override
     public void loop()
     {
-        telemetry.addData("Team Color: ", robot.teamColor);
+        telemetry.addData("Team Color: ", Storage.teamColor);
 
         /*
         Drive

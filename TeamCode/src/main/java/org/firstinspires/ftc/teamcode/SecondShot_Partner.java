@@ -35,21 +35,21 @@ public class SecondShot_Partner extends BasicAuto
             case WAIT_FOR_PARTNER:
                 if(!Scheduler.isRunning(currentCommand))
                 {
-                    Command hiCommand = AutoCommands.shoot_SecondSide(follower, robot);
-                    Command lowCommand = AutoCommands.parkS2Flower(follower, robot);
+                    Command upCommand = AutoCommands.shoot_SecondSide(follower, robot);
+                    Command downCommand = AutoCommands.parkS2Flower(follower, robot);
                     CameraFunctions.HivePosition actualHiveosition = cameraFunctions.checkHivePosition(Storage.teamColor);
                     AutoCommands.HiveUpDown upDown = AutoCommands.nextCommand(AutoCommands.HiveSide.SECONDTILT, actualHiveosition,
-                            hiCommand,
-                            lowCommand);
+                            upCommand,
+                            downCommand);
                     if(upDown == AutoCommands.HiveUpDown.UP)
                     {
                         currentState = AutoStates.SHOOT;
-                        currentCommand = hiCommand;
+                        currentCommand = upCommand;
                     }
                     else
                     {
                         currentState = AutoStates.PARK;
-                        currentCommand = lowCommand;
+                        currentCommand = downCommand;
                     }
                 }
                 break;

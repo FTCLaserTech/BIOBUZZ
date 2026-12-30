@@ -47,20 +47,20 @@ public class BasicAuto extends OpMode
     {
         // select the color
         telemetry.addLine("X to switch color");
-        telemetry.addData("Color: ", robot.teamColor);
+        telemetry.addData("Color: ", Storage.teamColor);
         if(gamepad1.xWasPressed())
         {
-            if(robot.teamColor == Robot.TeamColor.BLUE)
-                robot.teamColor = Robot.TeamColor.RED;
+            if(Storage.teamColor == Robot.TeamColor.BLUE)
+                Storage.teamColor = Robot.TeamColor.RED;
             else
-                robot.teamColor = Robot.TeamColor.BLUE;
+                Storage.teamColor = Robot.TeamColor.BLUE;
         }
 
         // turn on/off streaming and check the hive position if on
         if(cameraFunctions.isStreamingOn())
         {
             telemetry.addLine("Y to turn OFF streaming");
-            telemetry.addData("Hive Position: ", cameraFunctions.checkHivePosition(robot.teamColor));
+            telemetry.addData("Hive Position: ", cameraFunctions.checkHivePosition(Storage.teamColor));
             if(gamepad1.yWasPressed())
             {
                 cameraFunctions.stopStreaming();
@@ -98,7 +98,7 @@ public class BasicAuto extends OpMode
     public void loop()
     {
         telemetry.addLine(command);
-        CameraFunctions.HivePosition hivePosition = cameraFunctions.checkHivePosition(robot.teamColor);
+        CameraFunctions.HivePosition hivePosition = cameraFunctions.checkHivePosition(Storage.teamColor);
         telemetry.addData("Hive Position: ", hivePosition);
 
         // recalc and update the launcher speed each time through the loop
