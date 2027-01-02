@@ -26,8 +26,6 @@ public class BasicAuto extends OpMode
     protected AutoPositions autoPositions;
     protected AutoAim autoAim;
 
-    private String command = "";
-
     @Override
     public void init()
     {
@@ -101,7 +99,6 @@ public class BasicAuto extends OpMode
     @Override
     public void loop()
     {
-        telemetry.addLine(command);
         CameraFunctions.HivePosition hivePosition = cameraFunctions.checkHivePosition(Storage.teamColor);
         telemetry.addData("Hive Position: ", hivePosition);
 
