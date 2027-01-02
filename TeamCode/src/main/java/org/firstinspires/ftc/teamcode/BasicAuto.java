@@ -45,6 +45,10 @@ public class BasicAuto extends OpMode
     @Override
     public void init_loop()
     {
+        if(Robot.vision == null)
+        {
+            telemetry.addLine("LIMELIGHT NOT FOUND");
+        }
         // select the color
         telemetry.addLine("X to switch color");
         telemetry.addData("Color: ", Storage.teamColor);
